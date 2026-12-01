@@ -138,7 +138,7 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
       {drag && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-50 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-card border-4 border-primary bg-surface text-4xl font-black shadow-xl contrast:border-black"
+          className="pointer-events-none fixed z-50 grid size-20 -translate-x-1/2 -translate-y-[115%] place-items-center rounded-card border-4 border-primary bg-surface text-4xl font-black shadow-xl contrast:border-black"
           style={{ left: drag.x, top: drag.y }}
         >
           {drag.value}

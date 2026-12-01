@@ -87,7 +87,7 @@ export const fil: Record<TextKey, string> = {
 
   'howTo.choose': 'Pindutin ang tamang sagot.',
   'howTo.match': 'I-drag ang bawat numero papunta sa grupo nito. O pindutin ang numero, saka ang grupo nito.',
-  'howTo.sort': 'Pindutin ang grupong kinabibilangan ng hugis na ito.',
+  'howTo.sort': 'I-drag ang hugis papunta sa grupo nito. O pindutin ang grupo nito.',
   'howTo.label': 'Paano maglaro',
   'prompt.missing-number': 'Anong numero ang nawawala?',
   'prompt.compare.bigger': 'Aling numero ang mas malaki?',

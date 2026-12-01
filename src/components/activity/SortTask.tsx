@@ -6,6 +6,7 @@ import { SHAPE_IDS, type ShapeId, type ShapeSortQ } from '../../types/content'
 import { Shape } from '../art/Shape'
 import type { ShapeColor } from '../art/palette'
 import type { RunAction, RunState } from './runReducer'
+import { usePointerDrag } from './usePointerDrag'
 import { useRoving } from './useRoving'
 
 interface SortTaskProps {
@@ -16,7 +17,7 @@ interface SortTaskProps {
 
 const ITEM_COLORS: ShapeColor[] = ['blue', 'orange', 'green', 'purple', 'pink']
 
-/** One shape at a time: tap the group it belongs to. */
+/** One shape at a time: drag it onto its group, or tap the group. */
 export function SortTask({ question: q, state, dispatch }: SortTaskProps) {
   const t = useT()
   const done = state.matched.length
@@ -24,6 +25,12 @@ export function SortTask({ question: q, state, dispatch }: SortTaskProps) {
   const answering = state.phase === 'answering'
   const isEnabled = (i: number) => answering && !state.wrong.includes(q.groups[i])
   const roving = useRoving(q.groups.length, isEnabled)
+
+  // Drag the shape onto a group; tapping a group (or the keyboard) does the same.
+  const { drag, handlers } = usePointerDrag({
+    canDrag: () => answering,
+    onDrop: (_item, group) => dispatch({ type: 'sort', group }),
+  })
 
   const groupLabel = (g: string) =>
     q.rule === 'sides' ? t('sides.count', { n: g }) : shapeWord(t, g as ShapeId)
@@ -47,7 +54,10 @@ export function SortTask({ question: q, state, dispatch }: SortTaskProps) {
           <div
             role="img"
             aria-label={`${t('activity.sortThis')}: ${t('alt.shape', { shape: shapeWord(t, current) })}`}
-            className="grid size-36 place-items-center rounded-card border-4 border-dashed border-primary bg-surface contrast:border-black sm:size-40"
+            {...handlers(current)}
+            className={`grid size-36 touch-none place-items-center rounded-card border-4 border-dashed border-primary bg-surface select-none contrast:border-black sm:size-40 ${
+              answering ? 'cursor-grab' : ''
+            } ${drag ? 'opacity-40' : ''}`}
           >
             <Shape shape={current} color={ITEM_COLORS[done % ITEM_COLORS.length]} className="size-28 sm:size-32" />
           </div>
@@ -60,18 +70,26 @@ export function SortTask({ question: q, state, dispatch }: SortTaskProps) {
       <div role="group" aria-label={t('activity.groups')} className="grid w-full grid-cols-2 gap-3 sm:gap-4">
         {q.groups.map((g, i) => {
           const isWrong = state.wrong.includes(g)
+          const dropHover = drag !== null && drag.over === g && !isWrong
           return (
             <button
               key={g}
               ref={roving.ref(i)}
               type="button"
+              data-drop-value={g}
               tabIndex={roving.tabIndex(i)}
               onKeyDown={roving.onKeyDown(i)}
               onFocus={roving.onFocus(i)}
               disabled={!isEnabled(i)}
               onClick={() => dispatch({ type: 'sort', group: g })}
               className={`flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border-4 bg-surface p-3 shadow-[0_5px_0_var(--color-line)] contrast:shadow-none disabled:cursor-default ${
-                isWrong ? 'border-wrong opacity-60 contrast:border-black' : 'border-line contrast:border-black'
+                isWrong
+                  ? 'border-wrong opacity-60 contrast:border-black'
+                  : dropHover
+                    ? 'scale-105 border-primary bg-primary-soft contrast:border-black'
+                    : drag
+                      ? 'border-dashed border-primary contrast:border-black'
+                      : 'border-line contrast:border-black'
               }`}
             >
               {q.rule === 'shape' && SHAPE_IDS.includes(g as ShapeId) && (
@@ -88,6 +106,17 @@ export function SortTask({ question: q, state, dispatch }: SortTaskProps) {
           )
         })}
       </div>
+
+      {/* The shape that follows the pointer while dragging. */}
+      {drag && current && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed z-50 grid size-28 -translate-x-1/2 -translate-y-[115%] place-items-center rounded-card border-4 border-primary bg-surface shadow-xl contrast:border-black"
+          style={{ left: drag.x, top: drag.y }}
+        >
+          <Shape shape={current} color={ITEM_COLORS[done % ITEM_COLORS.length]} className="size-20" />
+        </div>
+      )}
     </div>
   )
 }
