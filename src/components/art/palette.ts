@@ -61,6 +61,16 @@ export const OWL_AVATAR: Record<AvatarColor, OwlColors> = {
   },
 }
 
+/** Fill and edge colors for lesson shapes. Shapes never rely on color to be told apart. */
+export const SHAPE_COLORS = {
+  blue: { fill: '#3d86d6', edge: '#1f5f9e' },
+  green: { fill: '#3fa462', edge: '#2b7d48' },
+  orange: { fill: '#f6922a', edge: '#c96a0e' },
+  purple: { fill: '#8a63d2', edge: '#6544a8' },
+  pink: { fill: '#e0558a', edge: '#b23a68' },
+} as const
+export type ShapeColor = keyof typeof SHAPE_COLORS
+
 /** Soft background tint behind each avatar. */
 export const AVATAR_BG: Record<AvatarColor, string> = {
   sky: '#e4f0fc',
