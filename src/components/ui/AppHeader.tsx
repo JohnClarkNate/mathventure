@@ -1,4 +1,4 @@
-import { House, Map as MapIcon, Settings, Trophy } from 'lucide-react'
+import { ChartColumn, House, Map as MapIcon, Settings, Trophy } from 'lucide-react'
 import { Link } from 'react-router'
 import { useT } from '../../i18n/useT'
 import { useProfile } from '../../state/contexts'
@@ -22,6 +22,7 @@ export function AppHeader() {
             <>
               <NavItem to="/map" icon={MapIcon} label={t('nav.map')} />
               <NavItem to="/achievements" icon={Trophy} label={t('nav.badges')} />
+              <NavItem to="/progress" icon={ChartColumn} label={t('nav.progress')} />
             </>
           ) : (
             <NavItem to="/" icon={House} label={t('nav.home')} />

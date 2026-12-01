@@ -1,8 +1,12 @@
-import { Toggle } from '../components/ui/Toggle'
+import { RotateCcw } from 'lucide-react'
+import { useState } from 'react'
+import { buttonClasses } from '../components/ui/buttonStyles'
+import { Modal } from '../components/ui/Modal'
 import { PageHeading } from '../components/ui/PageHeading'
+import { Toggle } from '../components/ui/Toggle'
 import type { TextKey } from '../i18n/en'
 import { useT } from '../i18n/useT'
-import { useSettings } from '../state/contexts'
+import { useProfile, useSettings } from '../state/contexts'
 import { TOGGLE_SETTINGS, type Language, type ToggleSetting } from '../types/settings'
 
 const LANGUAGES: { id: Language; labelKey: TextKey }[] = [
@@ -21,6 +25,7 @@ const TOGGLE_TEXT: Record<ToggleSetting, { label: TextKey; desc: TextKey }> = {
 export function Settings() {
   const t = useT()
   const { settings, updateSettings } = useSettings()
+  const { activeProfile, resetProgress } = useProfile()
 
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 py-8">
@@ -63,6 +68,61 @@ export function Settings() {
           />
         ))}
       </section>
+
+      {activeProfile && <ResetProgress name={activeProfile.name} onReset={resetProgress} />}
     </main>
+  )
+}
+
+/** "Start over" for the active player, behind a confirmation dialog. */
+function ResetProgress({ name, onReset }: { name: string; onReset: () => void }) {
+  const t = useT()
+  const [confirming, setConfirming] = useState(false)
+  const [done, setDone] = useState(false)
+
+  return (
+    <section aria-labelledby="settings-reset" className="flex flex-col gap-3">
+      <h2 id="settings-reset" className="text-2xl font-black">
+        {t('settings.reset.heading')}
+      </h2>
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface p-4 contrast:border-[3px] contrast:border-black">
+        <p className="min-w-[12rem] flex-1 text-ink-soft contrast:text-black">{t('settings.reset.desc', { name })}</p>
+        <button
+          type="button"
+          onClick={() => {
+            setDone(false)
+            setConfirming(true)
+          }}
+          className={buttonClasses('secondary', 'md', 'border-wrong text-wrong contrast:text-black')}
+        >
+          <RotateCcw aria-hidden="true" className="size-5" />
+          {t('settings.reset.button')}
+        </button>
+      </div>
+      <p role="status" className="min-h-6 font-extrabold text-correct contrast:text-black">
+        {done ? t('reset.done', { name }) : ''}
+      </p>
+
+      <Modal open={confirming} title={t('reset.title', { name })} onClose={() => setConfirming(false)}>
+        <p className="mb-6 text-lg">{t('reset.body', { name })}</p>
+        <div className="flex flex-wrap justify-end gap-3">
+          {/* Cancel comes first, so it gets focus when the dialog opens. */}
+          <button type="button" autoFocus onClick={() => setConfirming(false)} className={buttonClasses('secondary', 'md')}>
+            {t('reset.cancel')}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onReset()
+              setConfirming(false)
+              setDone(true)
+            }}
+            className={buttonClasses('primary', 'md', 'bg-wrong shadow-[0_4px_0_#8e2a20] hover:bg-[#a5301f]')}
+          >
+            {t('reset.confirm')}
+          </button>
+        </div>
+      </Modal>
+    </section>
   )
 }

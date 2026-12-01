@@ -90,7 +90,7 @@ export function ActivityRunner({ questions, onFinished }: ActivityRunnerProps) {
       {/* progress */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-lg font-extrabold">{t('activity.progress', { n: state.index + 1, total })}</p>
-        <ol aria-hidden="true" className="flex gap-2">
+        <ol aria-hidden="true" className="flex gap-2 simple:hidden">
           {questions.map((q, i) => (
             <li
               key={q.id}

@@ -8,7 +8,7 @@ export const en = {
   'nav.map': 'Map',
   'nav.settings': 'Settings',
   'nav.mainMenu': 'Main menu',
-  'nav.switchLearner': 'Switch learner. Now playing: {name}',
+  'nav.switchLearner': 'Switch player. Now playing: {name}',
 
   'xp.amount': '{xp} XP',
 
@@ -175,6 +175,23 @@ export const en = {
 
   'common.on': 'On',
   'common.off': 'Off',
+  'common.xOfY': '{x} of {y}',
+
+  'nav.progress': 'Progress',
+  'progress.title': "{name}'s progress",
+  'progress.xp': 'Total XP',
+  'progress.stars': 'Stars',
+  'progress.notPlayed': 'Not played yet',
+  'progress.open': 'Go to {place}',
+
+  'settings.reset.heading': 'Start over',
+  'settings.reset.desc': "Remove all of {name}'s XP, stars and badges.",
+  'settings.reset.button': 'Reset progress',
+  'reset.title': "Reset {name}'s progress?",
+  'reset.body': "This removes {name}'s XP, stars and badges. It can't be undone.",
+  'reset.cancel': 'Cancel',
+  'reset.confirm': 'Yes, reset',
+  'reset.done': "{name}'s progress was reset.",
 
   'storage.warning': "Progress can't be saved on this device. It will be lost when this page closes.",
 
