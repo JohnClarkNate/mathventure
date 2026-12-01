@@ -1,5 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { Profile } from '../content/profiles'
+import type { Attempt, AttemptOutcome } from '../logic/rewards'
+import type { LevelId, SubjectId } from '../types/content'
 import type { ProfileProgress } from '../types/progress'
 import type { Settings } from '../types/settings'
 
@@ -16,6 +18,8 @@ export interface ProfileContextValue {
   selectProfile: (profileId: string) => void
   clearProfile: () => void
   resetProgress: () => void
+  /** Records a finished level for the active profile, saves, and returns what changed. */
+  completeLevel: (subject: SubjectId, level: LevelId, attempt: Attempt) => AttemptOutcome | null
   /** True once any save has failed or storage is unavailable. */
   saveFailed: boolean
 }

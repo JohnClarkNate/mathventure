@@ -19,7 +19,9 @@
   --color-frame: #c9a77a;
   --color-grass: #8ccf6a;
   --color-correct: #1f8a4c;
+  --color-correct-soft: #e3f4e9;
   --color-wrong: #c0392b;
+  --color-wrong-soft: #fbe4e1;
   --color-focus: #ffb300;
 
   --radius-btn: 0.75rem;

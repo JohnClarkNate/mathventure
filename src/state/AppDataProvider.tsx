@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { findProfile } from '../content/profiles'
+import { applyAttempt, type Attempt, type AttemptOutcome } from '../logic/rewards'
+import type { LevelId, SubjectId } from '../types/content'
 import type { Settings } from '../types/settings'
 import {
   ProfileContext,
@@ -82,6 +84,18 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [commit],
   )
 
+  const completeLevel = useCallback(
+    (subject: SubjectId, level: LevelId, attempt: Attempt): AttemptOutcome | null => {
+      const profileId = dataRef.current.activeProfileId
+      if (!profileId) return null
+      const before = dataRef.current.progress[profileId] ?? emptyProgress()
+      const outcome = applyAttempt(before, subject, level, attempt, new Date())
+      commit((d) => ({ ...d, progress: { ...d.progress, [profileId]: outcome.progress } }))
+      return outcome
+    },
+    [commit],
+  )
+
   const progressFor = useCallback(
     (profileId: string) => data.progress[profileId] ?? emptyProgress(),
     [data.progress],
@@ -101,9 +115,19 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       selectProfile,
       clearProfile,
       resetProgress,
+      completeLevel,
       saveFailed: !storageWorks || !lastSaveOk,
     }),
-    [activeProfile, progressFor, selectProfile, clearProfile, resetProgress, storageWorks, lastSaveOk],
+    [
+      activeProfile,
+      progressFor,
+      selectProfile,
+      clearProfile,
+      resetProgress,
+      completeLevel,
+      storageWorks,
+      lastSaveOk,
+    ],
   )
 
   return (

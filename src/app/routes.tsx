@@ -1,5 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
+import { Achievements } from '../pages/Achievements'
+import { Activity } from '../pages/Activity'
 import { AdventureMap } from '../pages/AdventureMap'
 import { Home } from '../pages/Home'
 import { NotFound } from '../pages/NotFound'
@@ -12,7 +14,7 @@ import { MainLayout, RequireProfile } from './layouts'
 const ArtGallery = import.meta.env.DEV ? lazy(() => import('../pages/dev/ArtGallery')) : null
 
 // Routes are added in the phase that builds each page (TECHNICAL_SPEC.md §3):
-// Phase 3 adds /play/:subjectId/:levelId and /achievements; Phase 5 adds /progress.
+// Phase 5 adds /progress.
 export function AppRoutes() {
   return (
     <Routes>
@@ -23,6 +25,8 @@ export function AppRoutes() {
         <Route element={<RequireProfile />}>
           <Route path="/map" element={<AdventureMap />} />
           <Route path="/subject/:subjectId" element={<SubjectLevels />} />
+          <Route path="/play/:subjectId/:levelId" element={<Activity />} />
+          <Route path="/achievements" element={<Achievements />} />
         </Route>
       </Route>
       {ArtGallery && (

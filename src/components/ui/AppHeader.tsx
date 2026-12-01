@@ -1,4 +1,4 @@
-import { House, Map as MapIcon, Settings } from 'lucide-react'
+import { House, Map as MapIcon, Settings, Trophy } from 'lucide-react'
 import { Link } from 'react-router'
 import { useT } from '../../i18n/useT'
 import { useProfile } from '../../state/contexts'
@@ -19,7 +19,10 @@ export function AppHeader() {
       >
         <div className="flex flex-wrap items-center gap-1">
           {activeProfile ? (
-            <NavItem to="/map" icon={MapIcon}label={t('nav.map')} />
+            <>
+              <NavItem to="/map" icon={MapIcon} label={t('nav.map')} />
+              <NavItem to="/achievements" icon={Trophy} label={t('nav.badges')} />
+            </>
           ) : (
             <NavItem to="/" icon={House} label={t('nav.home')} />
           )}
