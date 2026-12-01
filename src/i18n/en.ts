@@ -1,5 +1,5 @@
 export const en = {
-  'app.title': 'Little Learners',
+  'app.title': 'Mathventure',
   'home.tagline': 'Play and learn numbers, counting, shapes and adding.',
   'notFound.title': 'Page not found',
   'notFound.body': "We couldn't find that page.",
