@@ -4,6 +4,7 @@ import { useT } from '../../i18n/useT'
 import { shapeWord } from '../../i18n/words'
 import { answerOf, choicesOf, type ChooseQuestion } from '../../logic/answers'
 import { hashString, shuffle } from '../../logic/shuffle'
+import { BaseTenBlocks } from '../art/BaseTenBlocks'
 import { ObjectGroup } from '../art/ObjectGroup'
 import { Shape } from '../art/Shape'
 import type { ShapeColor } from '../art/palette'
@@ -57,6 +58,14 @@ export function ChooseTask({ question: q, state, dispatch, seed }: ChooseTaskPro
             <span className="flex flex-col items-center gap-2">
               <span className="text-4xl font-black sm:text-5xl">{option}</span>
               <ObjectGroup object="block" count={option} size="size-5 sm:size-6" />
+            </span>
+          )
+        } else if (q.type === 'compare') {
+          // Above 10: base-ten blocks (a rod per ten, cubes for the ones).
+          content = (
+            <span className="flex flex-col items-center gap-2">
+              <span className="text-4xl font-black sm:text-5xl">{option}</span>
+              <BaseTenBlocks count={option} />
             </span>
           )
         } else {

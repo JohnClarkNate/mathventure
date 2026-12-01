@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { en } from '../i18n/en'
 import { fil } from '../i18n/fil'
 import { checkQuestion, numbersShown } from '../logic/answers'
-import { SUBJECT_IDS } from '../types/content'
+import { LEVEL_ORDER, SUBJECT_IDS } from '../types/content'
 import { ACHIEVEMENTS } from './achievements'
 import { SUBJECTS } from './index'
 import { LEVEL_NAME_KEYS, SUBJECT_INFO } from './subjects'
@@ -15,7 +15,32 @@ describe('content', () => {
     for (const s of SUBJECT_IDS) expect(SUBJECTS[s].id).toBe(s)
   })
 
-  it('has 5 questions in every written level', () => {
+  it('has all three levels, in order, for every subject', () => {
+    for (const s of SUBJECT_IDS) {
+      expect(SUBJECTS[s].levels.map((l) => l.id), s).toEqual([...LEVEL_ORDER])
+    }
+  })
+
+  it('has 60 questions in total', () => {
+    expect(allQuestions.length).toBe(60)
+  })
+
+  it('uses every activity type somewhere', () => {
+    const used = new Set(allQuestions.map((q) => q.type))
+    for (const type of ['number-match', 'missing-number', 'compare', 'count', 'shape-match', 'shape-sort', 'add', 'missing-part']) {
+      expect(used.has(type as (typeof allQuestions)[number]['type']), type).toBe(true)
+    }
+  })
+
+  it('keeps Match and parts of sums small enough to draw as one group (≤ 10)', () => {
+    for (const q of allQuestions) {
+      if (q.type === 'number-match') for (const n of q.numbers) expect(n, q.id).toBeLessThanOrEqual(10)
+      if (q.type === 'add') expect(Math.max(q.a, q.b), q.id).toBeLessThanOrEqual(10)
+      if (q.type === 'missing-part') expect(Math.max(q.a, q.total - q.a), q.id).toBeLessThanOrEqual(10)
+    }
+  })
+
+  it('has 5 questions in every level', () => {
     for (const { subject, level } of allLevels) {
       expect(level.questions.length, `${subject}/${level.id}`).toBe(5)
     }
