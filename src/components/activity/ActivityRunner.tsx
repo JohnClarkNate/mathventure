@@ -1,7 +1,8 @@
-import { ArrowRight } from 'lucide-react'
-import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { ArrowRight, Hand } from 'lucide-react'
+import { useEffect, useId, useMemo, useReducer, useRef, useState } from 'react'
+import type { TextKey } from '../../i18n/en'
 import { useT } from '../../i18n/useT'
-import { isChoose } from '../../logic/answers'
+import { interactionOf, isChoose, type Interaction } from '../../logic/answers'
 import type { Attempt } from '../../logic/rewards'
 import { useSettings } from '../../state/contexts'
 import { playSound } from '../../state/sound'
@@ -22,6 +23,13 @@ interface ActivityRunnerProps {
   onFinished: (attempt: Attempt) => void
 }
 
+/** One short "how to play" line per interaction. */
+const HOW_TO: Record<Interaction, TextKey> = {
+  choose: 'howTo.choose',
+  match: 'howTo.match',
+  sort: 'howTo.sort',
+}
+
 const POSES: Record<Feedback, OwlPose> = {
   none: 'thinking',
   step: 'happy',
@@ -37,6 +45,7 @@ export function ActivityRunner({ questions, onFinished }: ActivityRunnerProps) {
   // A new shuffle each time the level is played.
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000))
   const finished = useRef(false)
+  const howToId = useId()
 
   const question = questions[state.index]
   const total = questions.length
@@ -100,9 +109,26 @@ export function ActivityRunner({ questions, onFinished }: ActivityRunnerProps) {
       <section className="flex flex-col gap-6 rounded-card bg-surface p-4 shadow-[0_6px_0_var(--color-line)] contrast:border-[3px] contrast:border-black contrast:shadow-none sm:p-8">
         <div className="flex items-center gap-3 sm:gap-5">
           <Owl pose={POSES[state.feedback]} className="h-20 w-auto shrink-0 simple:hidden sm:h-24" />
-          <h2 ref={promptRef} tabIndex={-1} className="text-2xl font-black outline-none sm:text-3xl">
-            {promptText(t, question)}
-          </h2>
+          <div className="flex flex-col gap-1.5">
+            <h2
+              ref={promptRef}
+              tabIndex={-1}
+              aria-describedby={howToId}
+              className="text-2xl font-black outline-none sm:text-3xl"
+            >
+              {promptText(t, question)}
+            </h2>
+            <p
+              id={howToId}
+              className="inline-flex items-start gap-2 text-lg font-bold text-primary-dark contrast:text-black"
+            >
+              <Hand aria-hidden="true" className="mt-0.5 size-6 shrink-0" />
+              <span>
+                <span className="sr-only">{t('howTo.label')}: </span>
+                {t(HOW_TO[interactionOf(question)])}
+              </span>
+            </p>
+          </div>
         </div>
 
         <QuestionVisual question={question} solved={state.phase !== 'answering'} />

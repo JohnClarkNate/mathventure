@@ -109,6 +109,33 @@ describe('Match', () => {
     expect(s).toMatchObject({ selected: null, firstTry: false, feedback: 'wrong', wrong: ['1:3'] })
   })
 
+  it('matches by drag and drop (matchPair)', () => {
+    const s = run([match], [
+      { type: 'matchPair', left: '1', right: '1' },
+      { type: 'matchPair', left: '2', right: '2' },
+      { type: 'matchPair', left: '3', right: '3' },
+    ])
+    expect(s).toMatchObject({ phase: 'correct', correctCount: 1, selected: null })
+  })
+
+  it('a wrong drop loses the first try and leaves nothing selected', () => {
+    const s = run([match], [{ type: 'matchPair', left: '2', right: '3' }])
+    expect(s).toMatchObject({ phase: 'answering', firstTry: false, wrong: ['2:3'], selected: null })
+  })
+
+  it('a drop works even when another number was selected by tapping', () => {
+    const s = run([match], [
+      { type: 'selectLeft', value: '3' },
+      { type: 'matchPair', left: '1', right: '1' },
+    ])
+    expect(s).toMatchObject({ matched: ['1'], selected: null, feedback: 'step' })
+  })
+
+  it('ignores dropping an already matched number', () => {
+    const s1 = run([match], [{ type: 'matchPair', left: '1', right: '1' }])
+    expect(run([match], [{ type: 'matchPair', left: '1', right: '2' }], s1)).toBe(s1)
+  })
+
   it('ignores a right-column tap with nothing selected, and already matched items', () => {
     const s0 = initialRun()
     expect(run([match], [{ type: 'matchRight', value: '1' }], s0)).toBe(s0)

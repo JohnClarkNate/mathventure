@@ -83,7 +83,12 @@ export const fil: Record<TextKey, string> = {
 
   'nav.badges': 'Mga Badge',
 
-  'prompt.number-match': 'Itugma ang bawat numero sa grupo nito.',
+  'prompt.number-match': 'Itugma ang bawat numero sa grupong may parehong dami.',
+
+  'howTo.choose': 'Pindutin ang tamang sagot.',
+  'howTo.match': 'I-drag ang bawat numero papunta sa grupo nito. O pindutin ang numero, saka ang grupo nito.',
+  'howTo.sort': 'Pindutin ang grupong kinabibilangan ng hugis na ito.',
+  'howTo.label': 'Paano maglaro',
   'prompt.missing-number': 'Anong numero ang nawawala?',
   'prompt.compare.bigger': 'Aling numero ang mas malaki?',
   'prompt.compare.smaller': 'Aling numero ang mas maliit?',

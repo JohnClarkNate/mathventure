@@ -80,7 +80,12 @@ export const en = {
 
   'nav.badges': 'Badges',
 
-  'prompt.number-match': 'Match each number to its group.',
+  'prompt.number-match': 'Match each number to the group with the same amount.',
+
+  'howTo.choose': 'Tap the right answer.',
+  'howTo.match': 'Drag each number onto its group. Or tap a number, then tap its group.',
+  'howTo.sort': 'Tap the group this shape belongs to.',
+  'howTo.label': 'How to play',
   'prompt.missing-number': 'Which number is missing?',
   'prompt.compare.bigger': 'Which number is bigger?',
   'prompt.compare.smaller': 'Which number is smaller?',

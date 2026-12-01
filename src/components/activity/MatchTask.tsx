@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check, GripVertical } from 'lucide-react'
 import { useMemo } from 'react'
 import { useT } from '../../i18n/useT'
 import { objectsText } from '../../i18n/words'
@@ -6,6 +6,7 @@ import { hashString, shuffle } from '../../logic/shuffle'
 import type { NumberMatchQ } from '../../types/content'
 import { ObjectGroup } from '../art/ObjectGroup'
 import type { RunAction, RunState } from './runReducer'
+import { usePointerDrag } from './usePointerDrag'
 import { useRoving } from './useRoving'
 
 interface MatchTaskProps {
@@ -19,16 +20,25 @@ const cell =
   'relative flex min-h-20 w-full items-center justify-center rounded-card border-4 bg-surface p-2 ' +
   'shadow-[0_4px_0_var(--color-line)] contrast:shadow-none disabled:cursor-default'
 
-/** Tap a number on the left, then its group on the right. */
+/**
+ * Drag each number onto the group with the same amount.
+ * Alternatives to dragging: tap a number then its group, or use the keyboard
+ * (arrow keys inside each column, Enter to pick).
+ */
 export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps) {
   const t = useT()
   const left = useMemo(() => [...q.numbers].sort((a, b) => a - b), [q])
   const right = useMemo(() => shuffle(q.numbers, seed + hashString(q.id)), [q, seed])
   const answering = state.phase === 'answering'
-  const isMatched = (n: number) => state.matched.includes(String(n))
+  const isMatched = (n: number | string) => state.matched.includes(String(n))
 
   const leftRoving = useRoving(left.length, (i) => answering && !isMatched(left[i]))
   const rightRoving = useRoving(right.length, (i) => answering && !isMatched(right[i]))
+
+  const { drag, handlers, isDragClick } = usePointerDrag({
+    canDrag: (value) => answering && !isMatched(value),
+    onDrop: (value, target) => dispatch({ type: 'matchPair', left: value, right: target }),
+  })
 
   return (
     <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-4 sm:gap-8">
@@ -37,8 +47,10 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
           {t('activity.numbers')}
         </p>
         {left.map((n, i) => {
+          const value = String(n)
           const matched = isMatched(n)
-          const selected = state.selected === String(n)
+          const selected = state.selected === value
+          const beingDragged = drag?.value === value
           return (
             <button
               key={n}
@@ -52,15 +64,22 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
               aria-label={
                 matched ? `${t('activity.numberLabel', { n })}, ${t('activity.matched')}` : t('activity.numberLabel', { n })
               }
-              onClick={() => dispatch({ type: 'selectLeft', value: String(n) })}
-              className={`${cell} text-4xl font-black ${
+              {...handlers(value)}
+              onClick={() => {
+                if (isDragClick()) return
+                dispatch({ type: 'selectLeft', value })
+              }}
+              className={`${cell} touch-none text-4xl font-black select-none ${
                 matched
                   ? 'border-correct bg-correct-soft contrast:border-black'
                   : selected
                     ? 'border-primary bg-primary-soft ring-4 ring-primary/30 contrast:border-black contrast:bg-black contrast:text-white'
-                    : 'border-line contrast:border-black'
-              }`}
+                    : 'cursor-grab border-line contrast:border-black'
+              } ${beingDragged ? 'opacity-40' : ''}`}
             >
+              {!matched && (
+                <GripVertical aria-hidden="true" className="absolute left-1.5 size-6 text-line contrast:text-black" />
+              )}
               {n}
               {matched && <MatchedMark />}
             </button>
@@ -73,12 +92,15 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
           {t('activity.groups')}
         </p>
         {right.map((n, i) => {
+          const value = String(n)
           const matched = isMatched(n)
+          const dropHover = drag !== null && drag.over === value && !matched
           return (
             <button
               key={n}
               ref={rightRoving.ref(i)}
               type="button"
+              data-drop-value={value}
               tabIndex={rightRoving.tabIndex(i)}
               onKeyDown={rightRoving.onKeyDown(i)}
               onFocus={rightRoving.onFocus(i)}
@@ -86,8 +108,16 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
               aria-label={
                 matched ? `${objectsText(t, q.object, n)}, ${t('activity.matched')}` : objectsText(t, q.object, n)
               }
-              onClick={() => dispatch({ type: 'matchRight', value: String(n) })}
-              className={`${cell} ${matched ? 'border-correct bg-correct-soft contrast:border-black' : 'border-line contrast:border-black'}`}
+              onClick={() => dispatch({ type: 'matchRight', value })}
+              className={`${cell} ${
+                matched
+                  ? 'border-correct bg-correct-soft contrast:border-black'
+                  : dropHover
+                    ? 'scale-105 border-primary bg-primary-soft contrast:border-black'
+                    : drag
+                      ? 'border-dashed border-primary contrast:border-black'
+                      : 'border-line contrast:border-black'
+              }`}
             >
               <ObjectGroup object={q.object} count={n} size="size-6 sm:size-8" />
               {matched && (
@@ -103,6 +133,17 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
           )
         })}
       </div>
+
+      {/* The number card that follows the pointer while dragging. */}
+      {drag && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed z-50 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-card border-4 border-primary bg-surface text-4xl font-black shadow-xl contrast:border-black"
+          style={{ left: drag.x, top: drag.y }}
+        >
+          {drag.value}
+        </div>
+      )}
     </div>
   )
 }

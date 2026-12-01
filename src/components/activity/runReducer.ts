@@ -28,6 +28,8 @@ export type RunAction =
   | { type: 'choose'; value: string }
   | { type: 'selectLeft'; value: string }
   | { type: 'matchRight'; value: string }
+  /** A drag-and-drop match: number `left` dropped on group `right`. */
+  | { type: 'matchPair'; left: string; right: string }
   | { type: 'sort'; group: string }
   | { type: 'next' }
 
@@ -96,6 +98,11 @@ export function createRunReducer(questions: readonly Question[]) {
           selected: state.selected === action.value ? null : action.value,
           feedback: 'none',
         }
+      }
+
+      case 'matchPair': {
+        if (q.type !== 'number-match' || state.matched.includes(action.left)) return state
+        return runReducer({ ...state, selected: action.left }, { type: 'matchRight', value: action.right })
       }
 
       case 'matchRight': {
