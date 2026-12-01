@@ -26,7 +26,10 @@ export function Profiles() {
       </nav>
 
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center gap-8 px-4 pt-4 pb-16">
-        <PageHeading title={t('profiles.title')} className="text-center" />
+        <div className="flex flex-col gap-2 text-center">
+          <PageHeading title={t('profiles.title')} />
+          <p className="text-xl text-ink-soft contrast:text-black">{t('profiles.intro')}</p>
+        </div>
 
         <ul className="grid w-full grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {PROFILES.map((profile) => {
@@ -36,12 +39,19 @@ export function Profiles() {
                 <button
                   type="button"
                   onClick={() => choose(profile.id)}
-                  aria-label={t('profiles.choose', { name: profile.name })}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={`flex w-full flex-col items-center gap-3 rounded-card border-4 bg-surface p-4 shadow-[0_6px_0_var(--color-line)] transition-transform hover:-translate-y-1 active:translate-y-0.5 contrast:border-black contrast:shadow-none sm:p-6 ${
+                  aria-label={
+                    t('profiles.choose', { name: profile.name }) +
+                    (isActive ? `. ${t('profiles.current')}` : '')
+                  }
+                  className={`relative flex w-full flex-col items-center gap-3 rounded-card border-4 bg-surface p-4 shadow-[0_6px_0_var(--color-line)] transition-transform hover:-translate-y-1 active:translate-y-0.5 contrast:border-black contrast:shadow-none sm:p-6 ${
                     isActive ? 'border-primary' : 'border-transparent'
                   }`}
                 >
+                  {isActive && (
+                    <span className="absolute -top-4 rounded-full bg-primary px-3 py-1 text-sm font-extrabold text-white contrast:bg-black">
+                      {t('profiles.current')}
+                    </span>
+                  )}
                   <Avatar color={profile.avatarColor} className="size-24 sm:size-32 simple:size-20" />
                   <span className="text-2xl font-black">{profile.name}</span>
                   <XpBadge xp={progressFor(profile.id).xp} />

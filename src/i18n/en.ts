@@ -12,8 +12,10 @@ export const en = {
 
   'xp.amount': '{xp} XP',
 
-  'profiles.title': 'Who is learning today?',
+  'profiles.title': 'Choose your player',
+  'profiles.intro': 'Your stars and XP are saved to the player you choose.',
   'profiles.choose': 'Play as {name}',
+  'profiles.current': 'Playing now',
 
   'map.title': 'Hi, {name}!',
   'map.intro': 'Here are the four places on your adventure.',

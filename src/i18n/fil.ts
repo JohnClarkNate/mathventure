@@ -15,8 +15,10 @@ export const fil: Record<TextKey, string> = {
 
   'xp.amount': '{xp} XP',
 
-  'profiles.title': 'Sino ang mag-aaral ngayon?',
+  'profiles.title': 'Pumili ng manlalaro',
+  'profiles.intro': 'Ang iyong mga bituin at XP ay mase-save sa manlalarong pipiliin mo.',
   'profiles.choose': 'Maglaro bilang si {name}',
+  'profiles.current': 'Naglalaro ngayon',
 
   'map.title': 'Hi, {name}!',
   'map.intro': 'Narito ang apat na lugar sa iyong pakikipagsapalaran.',
