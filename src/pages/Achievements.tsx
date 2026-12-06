@@ -30,7 +30,7 @@ export function Achievements() {
             <li
               key={a.id}
               className={`flex flex-col items-center gap-2 rounded-card p-5 text-center contrast:border-[3px] contrast:border-black ${
-                date ? 'bg-surface shadow-[0_6px_0_var(--color-line)] contrast:shadow-none' : 'bg-paper-dark'
+                date ? 'bg-surface shadow-card contrast:shadow-none' : 'bg-paper-dark'
               }`}
             >
               <AchievementBadge id={a.id} earned={Boolean(date)} />

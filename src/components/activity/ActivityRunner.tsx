@@ -107,7 +107,7 @@ export function ActivityRunner({ questions, onFinished }: ActivityRunnerProps) {
         </ol>
       </div>
 
-      <section className="flex flex-col gap-6 rounded-card bg-surface p-4 shadow-[0_6px_0_var(--color-line)] contrast:border-[3px] contrast:border-black contrast:shadow-none sm:p-8">
+      <section className="flex flex-col gap-6 rounded-card bg-surface p-4 shadow-card contrast:border-[3px] contrast:border-black contrast:shadow-none sm:p-8">
         <div className="flex items-center gap-3 sm:gap-5">
           <Mascot shape={buddy} pose={POSES[state.feedback]} className="h-20 w-auto shrink-0 simple:hidden sm:h-24" />
           <div className="flex flex-col gap-1.5">

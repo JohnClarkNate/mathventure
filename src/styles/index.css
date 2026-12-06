@@ -3,26 +3,33 @@
 @theme {
   --font-sans: "Nunito", system-ui, sans-serif;
 
-  --color-ink: #1f1a17;
-  --color-ink-soft: #4a4039;
-  --color-paper: #fdf8ee;
-  --color-paper-dark: #f3ead6;
+  /* Calm, muted palette: no fully saturated colors. */
+  --color-ink: #26211d;
+  --color-ink-soft: #4d4640;
+  --color-paper: #f7f5f0;
+  --color-paper-dark: #eeeae2;
   --color-surface: #ffffff;
-  --color-line: #e2d6bf;
-  --color-primary: #2f7fd1;
-  --color-primary-dark: #1f5f9e;
-  --color-primary-soft: #e1eefb;
-  --color-sun: #f6c445;
-  --color-sun-dark: #b7860b;
-  --color-sun-soft: #fff3cf;
-  --color-warning: #ffe08a;
-  --color-frame: #c9a77a;
-  --color-grass: #8ccf6a;
-  --color-correct: #1f8a4c;
-  --color-correct-soft: #e3f4e9;
-  --color-wrong: #c0392b;
-  --color-wrong-soft: #fbe4e1;
+  --color-line: #e2dcd1;
+  --color-primary: #4a57a6;
+  --color-primary-dark: #3a4585;
+  --color-primary-soft: #e7e9f5;
+  --color-sun: #e2b451;
+  --color-sun-dark: #7d5f17;
+  --color-sun-soft: #f8eed6;
+  --color-warning: #f3dc9b;
+  --color-frame: #c4ae8c;
+  --color-grass: #a3c28b;
+  --color-correct: #2a7152;
+  --color-correct-soft: #e2efe8;
+  --color-wrong: #a5402f;
+  --color-wrong-dark: #86342a;
+  --color-wrong-soft: #f6e3df;
   --color-focus: #ffb300;
+
+  /* Soft, blurred shadows instead of solid "press-down" edges. */
+  --shadow-card: 0 1px 2px rgb(38 33 29 / 0.06), 0 4px 14px rgb(38 33 29 / 0.07);
+  --shadow-card-hover: 0 2px 4px rgb(38 33 29 / 0.08), 0 10px 24px rgb(38 33 29 / 0.1);
+  --shadow-button: 0 1px 2px rgb(38 33 29 / 0.14), 0 3px 8px rgb(38 33 29 / 0.1);
 
   --radius-btn: 0.75rem;
   --radius-card: 1.25rem;

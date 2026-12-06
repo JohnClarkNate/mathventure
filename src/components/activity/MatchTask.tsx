@@ -18,7 +18,7 @@ interface MatchTaskProps {
 
 const cell =
   'relative flex min-h-20 w-full items-center justify-center rounded-card border-4 bg-surface p-2 ' +
-  'shadow-[0_4px_0_var(--color-line)] contrast:shadow-none disabled:cursor-default'
+  'shadow-card contrast:shadow-none disabled:cursor-default'
 
 /**
  * Drag each number onto the group with the same amount.

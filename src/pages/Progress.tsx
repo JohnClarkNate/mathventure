@@ -37,7 +37,7 @@ export function Progress() {
         {summary.map(({ label, value, icon: Icon }) => (
           <div
             key={label}
-            className="flex items-center gap-3 rounded-card bg-surface p-4 shadow-[0_6px_0_var(--color-line)] contrast:border-[3px] contrast:border-black contrast:shadow-none"
+            className="flex items-center gap-3 rounded-card bg-surface p-4 shadow-card contrast:border-[3px] contrast:border-black contrast:shadow-none"
           >
             <Icon
               aria-hidden="true"
@@ -58,7 +58,7 @@ export function Progress() {
             <section
               key={subject.id}
               aria-labelledby={`progress-${subject.id}`}
-              className="flex flex-col gap-3 rounded-card bg-surface p-5 shadow-[0_6px_0_var(--color-line)] contrast:border-[3px] contrast:border-black contrast:shadow-none"
+              className="flex flex-col gap-3 rounded-card bg-surface p-5 shadow-card contrast:border-[3px] contrast:border-black contrast:shadow-none"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 id={`progress-${subject.id}`} className="text-2xl font-black">

@@ -82,7 +82,7 @@ export function SortTask({ question: q, state, dispatch }: SortTaskProps) {
               onFocus={roving.onFocus(i)}
               disabled={!isEnabled(i)}
               onClick={() => dispatch({ type: 'sort', group: g })}
-              className={`flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border-4 bg-surface p-3 shadow-[0_5px_0_var(--color-line)] contrast:shadow-none disabled:cursor-default ${
+              className={`flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border-4 bg-surface p-3 shadow-card contrast:shadow-none disabled:cursor-default ${
                 isWrong
                   ? 'border-wrong opacity-60 contrast:border-black'
                   : dropHover

@@ -53,7 +53,7 @@ export function SubjectLevels() {
                 key={level}
                 className={`flex flex-col gap-3 rounded-card border-4 p-5 contrast:border-black ${
                   unlocked
-                    ? 'border-transparent bg-surface shadow-[0_6px_0_var(--color-line)] contrast:shadow-none'
+                    ? 'border-transparent bg-surface shadow-card contrast:shadow-none'
                     : 'border-dashed border-line bg-paper-dark'
                 }`}
               >

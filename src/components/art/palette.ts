@@ -18,11 +18,11 @@ export const MASCOT_COLORS: Record<MascotShape, MascotColors> = {
 
 /** Fill and edge colors for lesson shapes. Shapes never rely on color to be told apart. */
 export const SHAPE_COLORS = {
-  blue: { fill: '#3d86d6', edge: '#1f5f9e' },
-  green: { fill: '#3fa462', edge: '#2b7d48' },
-  orange: { fill: '#f6922a', edge: '#c96a0e' },
-  purple: { fill: '#8a63d2', edge: '#6544a8' },
-  pink: { fill: '#e0558a', edge: '#b23a68' },
+  blue: { fill: '#5b7fb8', edge: '#3f5f94' },
+  green: { fill: '#6a9e7f', edge: '#4c7d61' },
+  orange: { fill: '#dd9461', edge: '#b5713f' },
+  purple: { fill: '#8e7bbf', edge: '#6c5a9c' },
+  pink: { fill: '#cf7a96', edge: '#a85a74' },
 } as const
 export type ShapeColor = keyof typeof SHAPE_COLORS
 

@@ -37,7 +37,7 @@ export function LevelComplete({ subject, level, attempt, outcome, onPlayAgain }:
   }, [])
 
   return (
-    <section className="flex flex-col items-center gap-5 rounded-card bg-surface p-6 text-center shadow-[0_6px_0_var(--color-line)] contrast:border-[3px] contrast:border-black contrast:shadow-none sm:p-10">
+    <section className="flex flex-col items-center gap-5 rounded-card bg-surface p-6 text-center shadow-card contrast:border-[3px] contrast:border-black contrast:shadow-none sm:p-10">
       <Mascot shape={buddy} pose="happy" className="h-28 w-auto simple:hidden sm:h-36" />
       <h2 ref={headingRef} tabIndex={-1} className="text-4xl font-black outline-none sm:text-5xl">
         {t('complete.title')}

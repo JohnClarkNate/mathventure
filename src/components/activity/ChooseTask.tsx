@@ -82,7 +82,7 @@ export function ChooseTask({ question: q, state, dispatch, seed }: ChooseTaskPro
             disabled={!isEnabled(i)}
             aria-label={label}
             onClick={() => dispatch({ type: 'choose', value })}
-            className={`relative grid min-h-24 place-items-center rounded-card border-4 bg-surface p-3 shadow-[0_5px_0_var(--color-line)] transition-transform enabled:hover:-translate-y-0.5 enabled:active:translate-y-0.5 contrast:shadow-none sm:min-h-28 ${
+            className={`relative grid min-h-24 place-items-center rounded-card border-4 bg-surface p-3 shadow-card transition-shadow enabled:hover:shadow-card-hover contrast:shadow-none sm:min-h-28 ${
               isRight
                 ? 'border-correct bg-correct-soft contrast:border-black'
                 : isWrong

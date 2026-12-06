@@ -117,7 +117,7 @@ function ResetProgress({ name, onReset }: { name: string; onReset: () => void })
               setConfirming(false)
               setDone(true)
             }}
-            className={buttonClasses('primary', 'md', 'bg-wrong shadow-[0_4px_0_#8e2a20] hover:bg-[#a5301f]')}
+            className={buttonClasses('danger', 'md')}
           >
             {t('reset.confirm')}
           </button>
