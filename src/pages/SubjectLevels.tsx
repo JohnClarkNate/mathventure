@@ -1,11 +1,13 @@
-import { ArrowLeft, CircleCheck, Lock } from 'lucide-react'
+import { ArrowLeft, BookCheck, BookOpen, CircleCheck, Lock } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router'
 import { Mascot } from '../components/art/Mascot'
 import { buttonClasses } from '../components/ui/buttonStyles'
 import { PageHeading } from '../components/ui/PageHeading'
 import { StarRating } from '../components/ui/StarRating'
+import { getLesson } from '../content/lessons'
 import { LEVEL_NAME_KEYS, findSubject } from '../content/subjects'
 import { useT } from '../i18n/useT'
+import { lessonStatus, shouldPlayLessonFirst, startPath } from '../logic/lessons'
 import { isLevelUnlocked, levelResult, previousLevel } from '../logic/progression'
 import { useBuddy, useProfile } from '../state/contexts'
 import { LEVEL_ORDER } from '../types/content'
@@ -47,6 +49,7 @@ export function SubjectLevels() {
             const unlocked = isLevelUnlocked(progress, subject.id, level)
             const result = levelResult(progress, subject.id, level)
             const prev = previousLevel(level)
+            const lessonFirst = unlocked && shouldPlayLessonFirst(progress, subject.id, level)
 
             return (
               <li
@@ -97,16 +100,43 @@ export function SubjectLevels() {
                   </div>
                 )}
 
+                {unlocked && lessonStatus(progress, subject.id, level) === 'learned' && (
+                  <p className="inline-flex items-center gap-1.5 font-bold text-primary-dark contrast:text-black">
+                    <BookCheck aria-hidden="true" className="size-5" />
+                    {t('level.learned')}
+                  </p>
+                )}
+
+                {unlocked && lessonFirst && (
+                  <p className="inline-flex items-center gap-1.5 text-ink-soft contrast:text-black">
+                    <BookOpen aria-hidden="true" className="size-5 shrink-0" />
+                    {t('level.startsWithLesson')}
+                  </p>
+                )}
+
                 {unlocked && (
-                  <Link
-                    to={`/play/${subject.id}/${level}`}
-                    aria-label={t(result?.completed ? 'level.playAgainLabel' : 'level.playLabel', {
-                      level: levelName,
-                    })}
-                    className={buttonClasses(result?.completed ? 'secondary' : 'primary', 'md', 'mt-auto')}
-                  >
-                    {t(result?.completed ? 'level.playAgain' : 'level.play')}
-                  </Link>
+                  <div className="mt-auto flex flex-wrap gap-3">
+                    {/* The first time, Play already starts with the lesson, so one button is enough. */}
+                    {getLesson(subject.id, level) && !lessonFirst && (
+                      <Link
+                        to={`/learn/${subject.id}/${level}`}
+                        aria-label={t('level.learnLabel', { level: levelName })}
+                        className={buttonClasses('secondary', 'md', 'flex-1 whitespace-nowrap')}
+                      >
+                        <BookOpen aria-hidden="true" className="size-5" />
+                        {t('level.learn')}
+                      </Link>
+                    )}
+                    <Link
+                      to={startPath(progress, subject.id, level)}
+                      aria-label={t(result?.completed ? 'level.playAgainLabel' : 'level.playLabel', {
+                        level: levelName,
+                      })}
+                      className={buttonClasses(result?.completed ? 'secondary' : 'primary', 'md', 'flex-1 whitespace-nowrap')}
+                    >
+                      {t(result?.completed ? 'level.playAgain' : 'level.play')}
+                    </Link>
+                  </div>
                 )}
               </li>
             )

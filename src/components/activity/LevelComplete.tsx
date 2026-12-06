@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { findAchievement } from '../../content/achievements'
 import { LEVEL_NAME_KEYS } from '../../content/subjects'
 import { useT } from '../../i18n/useT'
+import { startPath } from '../../logic/lessons'
 import { nextLevel } from '../../logic/progression'
 import { useBuddy } from '../../state/contexts'
 import type { Attempt, AttemptOutcome } from '../../logic/rewards'
@@ -91,7 +92,7 @@ export function LevelComplete({ subject, level, attempt, outcome, onPlayAgain }:
 
       <div className="mt-2 flex w-full flex-wrap justify-center gap-3">
         {nextOpen && (
-          <Link to={`/play/${subject}/${nextOpen}`} className={buttonClasses('primary', 'lg')}>
+          <Link to={startPath(outcome.progress, subject, nextOpen)} className={buttonClasses('primary', 'lg')}>
             {t('complete.nextLevel')}
           </Link>
         )}

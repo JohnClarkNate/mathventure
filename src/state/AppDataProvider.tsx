@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { findProfile } from '../content/profiles'
+import { recordLesson as recordLessonIn } from '../logic/lessons'
 import { applyAttempt, type Attempt, type AttemptOutcome } from '../logic/rewards'
 import type { LevelId, SubjectId } from '../types/content'
+import type { LessonStatus } from '../types/progress'
 import type { Settings } from '../types/settings'
 import {
   ProfileContext,
@@ -96,6 +98,19 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [commit],
   )
 
+  const recordLesson = useCallback(
+    (subject: SubjectId, level: LevelId, status: LessonStatus) => {
+      commit((d) => {
+        const profileId = d.activeProfileId
+        if (!profileId) return d
+        const before = d.progress[profileId] ?? emptyProgress()
+        const after = recordLessonIn(before, subject, level, status)
+        return after === before ? d : { ...d, progress: { ...d.progress, [profileId]: after } }
+      })
+    },
+    [commit],
+  )
+
   const progressFor = useCallback(
     (profileId: string) => data.progress[profileId] ?? emptyProgress(),
     [data.progress],
@@ -116,6 +131,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       clearProfile,
       resetProgress,
       completeLevel,
+      recordLesson,
       saveFailed: !storageWorks || !lastSaveOk,
     }),
     [
@@ -125,6 +141,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       clearProfile,
       resetProgress,
       completeLevel,
+      recordLesson,
       storageWorks,
       lastSaveOk,
     ],

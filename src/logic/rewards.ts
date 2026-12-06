@@ -61,6 +61,7 @@ export function applyAttempt(
     levels: { ...prev.levels, [key]: result },
     rewardedCompletions: firstCompletion ? [...prev.rewardedCompletions, key] : prev.rewardedCompletions,
     achievements: { ...prev.achievements },
+    lessons: { ...prev.lessons },
   }
 
   // 5. Achievements: add new ones with today's date; never remove or re-date.

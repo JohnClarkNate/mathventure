@@ -35,6 +35,8 @@ export const ACHIEVEMENT_IDS = [
 ] as const
 export type AchievementId = (typeof ACHIEVEMENT_IDS)[number]
 
+export type LessonStatus = 'seen' | 'learned'
+
 export interface ProfileProgress {
   /** Total XP. Never goes down. */
   xp: number
@@ -43,4 +45,6 @@ export interface ProfileProgress {
   rewardedCompletions: LevelKey[]
   /** Achievement id → ISO date earned. */
   achievements: Partial<Record<AchievementId, string>>
+  /** Lessons the learner skipped ("seen") or finished ("learned"). Seen or learned lessons no longer play by themselves. */
+  lessons: Partial<Record<LevelKey, LessonStatus>>
 }

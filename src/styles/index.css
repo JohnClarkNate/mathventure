@@ -40,6 +40,14 @@
   --animate-page-in: page-in 0.35s ease-out both;
   --animate-pop-in: pop-in 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) both;
   --animate-nudge: nudge 0.45s ease-in-out both;
+  /* Lessons: the right answer swells softly, twice, after a wrong tap. */
+  --animate-hint: hint 1.4s ease-in-out 0.3s 2;
+
+  @keyframes hint {
+    50% {
+      transform: scale(1.05);
+    }
+  }
 
   @keyframes page-in {
     from {
@@ -330,6 +338,12 @@
   html.ll-contrast :focus-visible {
     outline-color: #000000;
   }
+}
+
+/* Lessons: a tappable side of a shape shows a soft band when focused by keyboard. */
+.side-hit:focus-visible {
+  outline: none;
+  stroke-opacity: 0.45;
 }
 
 /* Reduced motion: from the setting or the OS preference */
