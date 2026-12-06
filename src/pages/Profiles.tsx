@@ -43,7 +43,7 @@ export function Profiles() {
                     t('profiles.choose', { name: profile.name }) +
                     (isActive ? `. ${t('profiles.current')}` : '')
                   }
-                  className={`relative flex w-full flex-col items-center gap-3 rounded-card border-4 bg-surface p-4 shadow-card transition-[box-shadow,transform] hover:-translate-y-1 hover:shadow-card-hover contrast:border-black contrast:shadow-none sm:p-6 ${
+                  className={`mascot-hover relative flex w-full flex-col items-center gap-3 rounded-card border-4 bg-surface p-4 shadow-card transition-[box-shadow,transform] hover:-translate-y-1 hover:shadow-card-hover contrast:border-black contrast:shadow-none sm:p-6 ${
                     isActive ? 'border-primary' : 'border-transparent'
                   }`}
                 >
