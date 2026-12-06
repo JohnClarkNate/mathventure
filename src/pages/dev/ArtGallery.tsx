@@ -1,6 +1,8 @@
 // Development-only page for reviewing illustrations. Not included in production builds.
 import { CountableObject } from '../../components/art/CountableObject'
+import { Mascot } from '../../components/art/Mascot'
 import { Owl, type OwlPose } from '../../components/art/Owl'
+import { MASCOT_NAMES, MASCOT_SHAPES } from '../../content/mascots'
 import { OWL_AVATAR, SHAPE_COLORS, type ShapeColor } from '../../components/art/palette'
 import { Shape } from '../../components/art/Shape'
 import { TensFrame } from '../../components/art/TensFrame'
@@ -15,7 +17,35 @@ export default function ArtGallery() {
       <h1 className="text-4xl font-black">Art gallery (dev only)</h1>
 
       <section>
-        <h2 className="mb-3 text-2xl font-black">Owl poses</h2>
+        <h2 className="mb-3 text-2xl font-black">Shape characters</h2>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {MASCOT_SHAPES.flatMap((shape) =>
+            POSES.map((pose) => (
+              <figure key={`${shape}-${pose}`} className="flex flex-col items-center rounded-card bg-surface p-3">
+                <Mascot shape={shape} pose={pose} ground className="h-36 w-auto" />
+                <figcaption className="font-bold">
+                  {MASCOT_NAMES[shape]} · {pose}
+                </figcaption>
+              </figure>
+            )),
+          )}
+        </div>
+        <h3 className="mt-6 mb-2 text-xl font-black">Together (home page lineup)</h3>
+        <div className="flex flex-wrap items-end justify-center gap-2 rounded-card bg-surface p-4">
+          {MASCOT_SHAPES.map((shape) => (
+            <Mascot key={shape} shape={shape} ground className="h-32 w-auto" />
+          ))}
+        </div>
+        <h3 className="mt-6 mb-2 text-xl font-black">Small sizes (avatars)</h3>
+        <div className="flex flex-wrap items-end gap-4 rounded-card bg-surface p-4">
+          {MASCOT_SHAPES.map((shape) => (
+            <Mascot key={shape} shape={shape} className="h-12 w-auto" />
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="mb-3 text-2xl font-black">Owl poses (old, for comparison)</h2>
         <div className="flex flex-wrap gap-6">
           {POSES.map((pose) => (
             <figure key={pose} className="flex flex-col items-center rounded-card bg-surface p-4">

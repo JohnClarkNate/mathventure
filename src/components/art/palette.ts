@@ -1,3 +1,4 @@
+import type { MascotShape } from '../../content/mascots'
 import type { AvatarColor } from '../../content/profiles'
 
 export interface OwlColors {
@@ -59,6 +60,22 @@ export const OWL_AVATAR: Record<AvatarColor, OwlColors> = {
     beak: '#f29b1e',
     beakShade: '#c9700e',
   },
+}
+
+export interface MascotColors {
+  body: string
+  shade: string
+  /** Arms and feet. */
+  limb: string
+  cheek: string
+}
+
+/** Muted colors for the four shape characters. */
+export const MASCOT_COLORS: Record<MascotShape, MascotColors> = {
+  circle: { body: '#f0a27a', shade: '#d9825a', limb: '#c0704b', cheek: '#e0705f' },
+  square: { body: '#6fa3a0', shade: '#4f8582', limb: '#447371', cheek: '#e0806f' },
+  triangle: { body: '#e2b451', shade: '#c39434', limb: '#a87d26', cheek: '#e0705f' },
+  rectangle: { body: '#9c8fc4', shade: '#7d70a8', limb: '#6c5f96', cheek: '#e0806f' },
 }
 
 /** Fill and edge colors for lesson shapes. Shapes never rely on color to be told apart. */
