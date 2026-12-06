@@ -23,9 +23,9 @@ export function BaseTenBlocks({ count, className = 'h-24 w-auto sm:h-28' }: Base
         const x = t * (ROD_W + GAP)
         return (
           <g key={`t${t}`}>
-            <rect x={x} y={0} width={ROD_W} height={height} rx={2} fill="#3d86d6" stroke="#1f5f9e" strokeWidth={1.5} />
+            <rect x={x} y={0} width={ROD_W} height={height} rx={2} fill="#5b7fb8" stroke="#3f5f94" strokeWidth={1.5} />
             {Array.from({ length: 9 }, (_, i) => (
-              <line key={i} x1={x} x2={x + ROD_W} y1={(i + 1) * CELL} y2={(i + 1) * CELL} stroke="#1f5f9e" strokeWidth={1} />
+              <line key={i} x1={x} x2={x + ROD_W} y1={(i + 1) * CELL} y2={(i + 1) * CELL} stroke="#3f5f94" strokeWidth={1} />
             ))}
           </g>
         )
@@ -38,8 +38,8 @@ export function BaseTenBlocks({ count, className = 'h-24 w-auto sm:h-28' }: Base
           width={ROD_W}
           height={CELL - 1.5}
           rx={1.5}
-          fill="#f6922a"
-          stroke="#c96a0e"
+          fill="#dd9461"
+          stroke="#b5713f"
           strokeWidth={1.2}
         />
       ))}

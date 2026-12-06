@@ -20,19 +20,19 @@ export function FeedbackBanner({ feedback, feedbackId }: FeedbackBannerProps) {
   return (
     <div aria-live="polite" aria-atomic="true" className="flex min-h-14 items-center justify-center">
       {feedback === 'correct' && (
-        <p className="inline-flex items-center gap-2 rounded-full bg-correct-soft px-5 py-2 text-2xl font-black text-correct contrast:border-[3px] contrast:border-black contrast:bg-white contrast:text-black">
+        <p key={feedbackId} className="inline-flex animate-pop-in items-center gap-2 rounded-full bg-correct-soft px-5 py-2 text-2xl font-display font-semibold text-correct contrast:border-[3px] contrast:border-black contrast:bg-white contrast:text-black">
           <CircleCheck aria-hidden="true" className="size-8" />
           {t('feedback.correct') + pad}
         </p>
       )}
       {feedback === 'wrong' && (
-        <p className="inline-flex items-center gap-2 rounded-full bg-wrong-soft px-5 py-2 text-2xl font-black text-wrong contrast:border-[3px] contrast:border-black contrast:bg-white contrast:text-black">
+        <p key={feedbackId} className="inline-flex animate-nudge items-center gap-2 rounded-full bg-wrong-soft px-5 py-2 text-2xl font-display font-semibold text-wrong contrast:border-[3px] contrast:border-black contrast:bg-white contrast:text-black">
           <CircleX aria-hidden="true" className="size-8" />
           {t('feedback.wrong') + pad}
         </p>
       )}
       {feedback === 'step' && (
-        <p className="inline-flex items-center gap-2 rounded-full bg-primary-soft px-5 py-2 text-2xl font-black text-primary-dark contrast:border-[3px] contrast:border-black contrast:bg-white contrast:text-black">
+        <p key={feedbackId} className="inline-flex animate-pop-in items-center gap-2 rounded-full bg-primary-soft px-5 py-2 text-2xl font-display font-semibold text-primary-dark contrast:border-[3px] contrast:border-black contrast:bg-white contrast:text-black">
           <ThumbsUp aria-hidden="true" className="size-7" />
           {t('feedback.step') + pad}
         </p>

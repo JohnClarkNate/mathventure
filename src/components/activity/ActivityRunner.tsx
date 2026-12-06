@@ -4,10 +4,10 @@ import type { TextKey } from '../../i18n/en'
 import { useT } from '../../i18n/useT'
 import { interactionOf, isChoose, type Interaction } from '../../logic/answers'
 import type { Attempt } from '../../logic/rewards'
-import { useSettings } from '../../state/contexts'
+import { useBuddy, useSettings } from '../../state/contexts'
 import { playSound } from '../../state/sound'
 import type { Question } from '../../types/content'
-import { Owl, type OwlPose } from '../art/Owl'
+import { Mascot, type MascotPose } from '../art/Mascot'
 import { buttonClasses } from '../ui/buttonStyles'
 import { ChooseTask } from './ChooseTask'
 import { FeedbackBanner } from './FeedbackBanner'
@@ -30,7 +30,7 @@ const HOW_TO: Record<Interaction, TextKey> = {
   sort: 'howTo.sort',
 }
 
-const POSES: Record<Feedback, OwlPose> = {
+const POSES: Record<Feedback, MascotPose> = {
   none: 'thinking',
   step: 'happy',
   wrong: 'encouraging',
@@ -40,6 +40,7 @@ const POSES: Record<Feedback, OwlPose> = {
 export function ActivityRunner({ questions, onFinished }: ActivityRunnerProps) {
   const t = useT()
   const { settings } = useSettings()
+  const buddy = useBuddy()
   const reducer = useMemo(() => createRunReducer(questions), [questions])
   const [state, dispatch] = useReducer(reducer, undefined, initialRun)
   // A new shuffle each time the level is played.
@@ -89,8 +90,8 @@ export function ActivityRunner({ questions, onFinished }: ActivityRunnerProps) {
     <div className="flex flex-col gap-5">
       {/* progress */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-lg font-extrabold">{t('activity.progress', { n: state.index + 1, total })}</p>
-        <ol aria-hidden="true" className="flex gap-2">
+        <p className="text-lg font-bold">{t('activity.progress', { n: state.index + 1, total })}</p>
+        <ol aria-hidden="true" className="flex gap-2 simple:hidden">
           {questions.map((q, i) => (
             <li
               key={q.id}
@@ -106,15 +107,15 @@ export function ActivityRunner({ questions, onFinished }: ActivityRunnerProps) {
         </ol>
       </div>
 
-      <section className="flex flex-col gap-6 rounded-card bg-surface p-4 shadow-[0_6px_0_var(--color-line)] contrast:border-[3px] contrast:border-black contrast:shadow-none sm:p-8">
+      <section className="flex flex-col gap-6 rounded-card bg-surface p-4 shadow-card contrast:border-[3px] contrast:border-black contrast:shadow-none sm:p-8">
         <div className="flex items-center gap-3 sm:gap-5">
-          <Owl pose={POSES[state.feedback]} className="h-20 w-auto shrink-0 simple:hidden sm:h-24" />
+          <Mascot shape={buddy} pose={POSES[state.feedback]} className="h-20 w-auto shrink-0 simple:hidden sm:h-24" />
           <div className="flex flex-col gap-1.5">
             <h2
               ref={promptRef}
               tabIndex={-1}
               aria-describedby={howToId}
-              className="text-2xl font-black outline-none sm:text-3xl"
+              className="text-2xl font-display font-semibold outline-none sm:text-3xl"
             >
               {promptText(t, question)}
             </h2>

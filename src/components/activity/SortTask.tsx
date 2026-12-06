@@ -62,7 +62,7 @@ export function SortTask({ question: q, state, dispatch }: SortTaskProps) {
             <Shape shape={current} color={ITEM_COLORS[done % ITEM_COLORS.length]} className="size-28 sm:size-32" />
           </div>
         ) : null}
-        <p className="font-extrabold text-ink-soft contrast:text-black">
+        <p className="font-bold text-ink-soft contrast:text-black">
           {t('activity.sorted', { n: done, total: q.items.length })}
         </p>
       </div>
@@ -82,7 +82,7 @@ export function SortTask({ question: q, state, dispatch }: SortTaskProps) {
               onFocus={roving.onFocus(i)}
               disabled={!isEnabled(i)}
               onClick={() => dispatch({ type: 'sort', group: g })}
-              className={`flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border-4 bg-surface p-3 shadow-[0_5px_0_var(--color-line)] contrast:shadow-none disabled:cursor-default ${
+              className={`flex min-h-28 flex-col items-center justify-center gap-2 rounded-card border-4 bg-surface p-3 shadow-card contrast:shadow-none disabled:cursor-default ${
                 isWrong
                   ? 'border-wrong opacity-60 contrast:border-black'
                   : dropHover
@@ -95,7 +95,7 @@ export function SortTask({ question: q, state, dispatch }: SortTaskProps) {
               {q.rule === 'shape' && SHAPE_IDS.includes(g as ShapeId) && (
                 <Shape shape={g as ShapeId} color="green" className="size-12" />
               )}
-              <span className="text-2xl font-black">{groupLabel(g)}</span>
+              <span className="text-2xl font-display font-semibold">{groupLabel(g)}</span>
               {/* Shapes already sorted into this group */}
               <span aria-hidden="true" className="flex min-h-6 flex-wrap justify-center gap-1">
                 {sortedInto(g).map(({ item, i: idx }) => (

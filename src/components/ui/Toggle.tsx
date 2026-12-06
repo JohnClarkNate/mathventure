@@ -17,7 +17,7 @@ export function Toggle({ label, description, checked, onChange }: ToggleProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-card bg-surface p-4 contrast:border-[3px] contrast:border-black">
       <div className="min-w-[12rem] flex-1">
-        <p id={labelId} className="text-xl font-extrabold">
+        <p id={labelId} className="text-xl font-bold">
           {label}
         </p>
         <p id={descId} className="text-ink-soft contrast:text-black">
@@ -31,7 +31,7 @@ export function Toggle({ label, description, checked, onChange }: ToggleProps) {
         aria-labelledby={labelId}
         aria-describedby={descId}
         onClick={() => onChange(!checked)}
-        className={`flex min-h-12 shrink-0 items-center gap-2 rounded-full border-2 py-1 pr-4 pl-1 font-extrabold transition-colors ${
+        className={`flex min-h-12 shrink-0 items-center gap-2 rounded-full border-2 py-1 pr-4 pl-1 font-bold transition-colors ${
           checked
             ? 'border-primary-dark bg-primary text-white contrast:border-black contrast:bg-black'
             : 'border-line bg-paper-dark text-ink contrast:border-black contrast:bg-white contrast:text-black'

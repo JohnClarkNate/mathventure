@@ -1,31 +1,298 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Nunito", system-ui, sans-serif;
+  /* Andika is designed for early readers; Fredoka is a soft, rounded display face. */
+  --font-sans: "Andika", system-ui, sans-serif;
+  --font-display: "Fredoka", "Andika", system-ui, sans-serif;
 
-  --color-ink: #1f1a17;
-  --color-ink-soft: #4a4039;
-  --color-paper: #fdf8ee;
-  --color-paper-dark: #f3ead6;
+  /* Calm, muted palette: no fully saturated colors. */
+  --color-ink: #26211d;
+  --color-ink-soft: #4d4640;
+  --color-paper: #f7f5f0;
+  --color-paper-dark: #eeeae2;
   --color-surface: #ffffff;
-  --color-line: #e2d6bf;
-  --color-primary: #2f7fd1;
-  --color-primary-dark: #1f5f9e;
-  --color-primary-soft: #e1eefb;
-  --color-sun: #f6c445;
-  --color-sun-dark: #b7860b;
-  --color-sun-soft: #fff3cf;
-  --color-warning: #ffe08a;
-  --color-frame: #c9a77a;
-  --color-grass: #8ccf6a;
-  --color-correct: #1f8a4c;
-  --color-correct-soft: #e3f4e9;
-  --color-wrong: #c0392b;
-  --color-wrong-soft: #fbe4e1;
+  --color-line: #e2dcd1;
+  --color-primary: #4a57a6;
+  --color-primary-dark: #3a4585;
+  --color-primary-soft: #e7e9f5;
+  --color-sun: #e2b451;
+  --color-sun-dark: #7d5f17;
+  --color-sun-soft: #f8eed6;
+  --color-warning: #f3dc9b;
+  --color-frame: #c4ae8c;
+  --color-grass: #a3c28b;
+  --color-correct: #2a7152;
+  --color-correct-soft: #e2efe8;
+  --color-wrong: #a5402f;
+  --color-wrong-dark: #86342a;
+  --color-wrong-soft: #f6e3df;
   --color-focus: #ffb300;
+
+  /* Soft, blurred shadows instead of solid "press-down" edges. */
+  --shadow-card: 0 1px 2px rgb(38 33 29 / 0.06), 0 4px 14px rgb(38 33 29 / 0.07);
+  --shadow-card-hover: 0 2px 4px rgb(38 33 29 / 0.08), 0 10px 24px rgb(38 33 29 / 0.1);
+  --shadow-button: 0 1px 2px rgb(38 33 29 / 0.14), 0 3px 8px rgb(38 33 29 / 0.1);
 
   --radius-btn: 0.75rem;
   --radius-card: 1.25rem;
+
+  /* Gentle, one-off entrance effects. */
+  --animate-page-in: page-in 0.35s ease-out both;
+  --animate-pop-in: pop-in 0.4s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  --animate-nudge: nudge 0.45s ease-in-out both;
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  @keyframes nudge {
+    20%,
+    60% {
+      transform: translateX(-6px);
+    }
+    40%,
+    80% {
+      transform: translateX(6px);
+    }
+  }
+}
+
+/*
+ * Shape characters: slow, soft movement so they feel alive without being busy.
+ * --mascot-delay (set per shape) keeps a group of them out of step.
+ */
+.mascot-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mascot-pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+.mascot-move {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: mascot-breathe 3.6s ease-in-out infinite;
+  animation-delay: var(--mascot-delay, 0s);
+}
+
+.mascot-move[data-pose="happy"] {
+  animation: mascot-hop 1.8s ease-in-out infinite;
+  animation-delay: var(--mascot-delay, 0s);
+}
+
+.mascot-move[data-pose="thinking"] {
+  animation: mascot-ponder 4s ease-in-out infinite;
+  animation-delay: var(--mascot-delay, 0s);
+}
+
+.mascot-move[data-pose="encouraging"] {
+  animation: mascot-sway 2.4s ease-in-out infinite;
+  animation-delay: var(--mascot-delay, 0s);
+}
+
+.mascot-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-blink 5s ease-in-out infinite;
+  animation-delay: calc(var(--mascot-delay, 0s) * 1.7);
+}
+
+.mascot-wave {
+  animation: mascot-wave 1.2s ease-in-out infinite;
+}
+
+.mascot-bubble {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: mascot-float 3s ease-in-out infinite;
+}
+
+.mascot-dot {
+  animation: mascot-dot 1.5s ease-in-out infinite;
+}
+.mascot-dot:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.mascot-dot:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes mascot-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8%) scale(0.85, 0.8);
+  }
+}
+
+@keyframes mascot-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(0.985, 1.03);
+  }
+}
+
+@keyframes mascot-hop {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  8% {
+    transform: translateY(0) scale(1.05, 0.93);
+  }
+  22% {
+    transform: translateY(-9%) scale(0.97, 1.04);
+  }
+  36% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+  44% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes mascot-ponder {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes mascot-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg) scale(1, 1);
+  }
+  50% {
+    transform: rotate(1.5deg) scale(0.99, 1.02);
+  }
+}
+
+@keyframes mascot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes mascot-wave {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes mascot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes mascot-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* Adventure map scenery */
+.scene-drift {
+  animation: scene-drift 26s ease-in-out infinite alternate;
+}
+.scene-drift-slow {
+  animation: scene-drift 34s ease-in-out infinite alternate-reverse;
+}
+.scene-flag {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: scene-flag 2.6s ease-in-out infinite;
+}
+.scene-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: scene-sun 6s ease-in-out infinite;
+}
+.scene-water {
+  animation: scene-water 3s linear infinite;
+}
+.scene-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: scene-sway 5s ease-in-out infinite;
+}
+
+@keyframes scene-drift {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+
+@keyframes scene-flag {
+  0%,
+  100% {
+    transform: scaleX(1) skewY(0deg);
+  }
+  50% {
+    transform: scaleX(0.88) skewY(5deg);
+  }
+}
+
+@keyframes scene-sun {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes scene-water {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+@keyframes scene-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
 }
 
 /* Settings variants, toggled by classes on <html> (see TECHNICAL_SPEC.md §4, §11) */
@@ -81,5 +348,31 @@ html.ll-reduced-motion *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Hovering a character, or a card holding one, makes it hop and wiggle. */
+@media (hover: hover) {
+  .mascot-hover:hover .mascot-move {
+    animation: mascot-hover-hop 0.9s ease-in-out infinite;
+  }
+}
+
+@keyframes mascot-hover-hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+  12% {
+    transform: translateY(0) rotate(0deg) scale(1.06, 0.92);
+  }
+  35% {
+    transform: translateY(-10%) rotate(-4deg) scale(0.96, 1.05);
+  }
+  60% {
+    transform: translateY(0) rotate(3deg) scale(1.04, 0.95);
+  }
+  80% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
   }
 }

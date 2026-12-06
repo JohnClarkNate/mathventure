@@ -29,7 +29,7 @@ export function AdventureMap() {
 
       <div className="relative">
         {overlay && (
-          <MapScene className="block h-auto w-full rounded-card border-4 border-surface shadow-[0_6px_0_var(--color-line)] contrast:border-black contrast:shadow-none" />
+          <MapScene className="block h-auto w-full rounded-card border-4 border-surface shadow-card contrast:border-black contrast:shadow-none" />
         )}
 
         <ol
@@ -52,19 +52,19 @@ export function AdventureMap() {
               >
                 <Link
                   to={`/subject/${subject.id}`}
-                  className="flex min-h-12 items-center gap-3 rounded-card border-4 border-primary bg-surface px-3 py-2 shadow-[0_4px_0_var(--color-primary-dark)] transition-transform hover:-translate-y-0.5 contrast:border-black contrast:shadow-none md:whitespace-nowrap"
+                  className="flex min-h-12 items-center gap-3 rounded-card border-4 border-primary bg-surface px-3 py-2 shadow-card transition-[box-shadow,transform] hover:-translate-y-1 hover:shadow-card-hover contrast:border-black contrast:shadow-none md:whitespace-nowrap"
                 >
                   <span
                     aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-lg font-black text-white contrast:bg-black"
+                    className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-lg font-display font-semibold text-white contrast:bg-black"
                   >
                     {index + 1}
                   </span>
                   <span className="flex flex-col leading-tight">
-                    <span className="text-lg font-black">{t(subject.placeKey)}</span>
+                    <span className="text-lg font-display font-semibold">{t(subject.placeKey)}</span>
                     <span className="text-ink-soft contrast:text-black">{t(subject.nameKey)}</span>
                   </span>
-                  <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-sun-soft px-2 py-1 font-extrabold contrast:border-2 contrast:border-black contrast:bg-white">
+                  <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-sun-soft px-2 py-1 font-bold contrast:border-2 contrast:border-black contrast:bg-white">
                     <Star
                       aria-hidden="true"
                       className="size-4 fill-sun text-sun-dark contrast:fill-black contrast:text-black"

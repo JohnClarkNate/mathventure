@@ -29,7 +29,7 @@ export function PageHeading({ title, children, className = '' }: PageHeadingProp
     <h1
       ref={ref}
       tabIndex={-1}
-      className={`text-4xl font-black tracking-tight outline-none sm:text-5xl ${className}`}
+      className={`text-4xl font-display font-semibold tracking-tight outline-none sm:text-5xl ${className}`}
     >
       {children ?? title}
     </h1>

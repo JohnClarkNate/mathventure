@@ -10,7 +10,7 @@ interface QuestionVisualProps {
   solved: boolean
 }
 
-const symbol = 'text-4xl font-black text-ink-soft contrast:text-black sm:text-5xl'
+const symbol = 'text-4xl font-display font-semibold text-ink-soft contrast:text-black sm:text-5xl'
 
 /** The picture part of a question. Match and Sort questions draw theirs inside the task. */
 export function QuestionVisual({ question: q, solved }: QuestionVisualProps) {
@@ -27,7 +27,7 @@ export function QuestionVisual({ question: q, solved }: QuestionVisualProps) {
             return (
               <span
                 key={i}
-                className={`grid size-14 place-items-center rounded-btn text-3xl font-black sm:size-16 sm:text-4xl ${
+                className={`grid size-14 place-items-center rounded-btn text-3xl font-display font-semibold sm:size-16 sm:text-4xl ${
                   isGap && !solved
                     ? 'border-4 border-dashed border-primary bg-primary-soft text-primary-dark contrast:border-black contrast:bg-white'
                     : isGap
@@ -53,7 +53,7 @@ export function QuestionVisual({ question: q, solved }: QuestionVisualProps) {
         </div>
       ) : (
         <p className="text-center">
-          <span className="inline-block rounded-full bg-primary-soft px-6 py-2 text-4xl font-black text-primary-dark contrast:border-[3px] contrast:border-black contrast:bg-white contrast:text-black sm:text-5xl">
+          <span className="inline-block rounded-full bg-primary-soft px-6 py-2 text-4xl font-display font-semibold text-primary-dark contrast:border-[3px] contrast:border-black contrast:bg-white contrast:text-black sm:text-5xl">
             {shapeWord(t, q.target)}
           </span>
         </p>
@@ -101,7 +101,7 @@ export function QuestionVisual({ question: q, solved }: QuestionVisualProps) {
           ) : (
             <span
               aria-hidden="true"
-              className="grid size-16 place-items-center rounded-btn border-4 border-dashed border-primary bg-primary-soft text-4xl font-black text-primary-dark contrast:border-black contrast:bg-white"
+              className="grid size-16 place-items-center rounded-btn border-4 border-dashed border-primary bg-primary-soft text-4xl font-display font-semibold text-primary-dark contrast:border-black contrast:bg-white"
             >
               ?
             </span>
@@ -109,7 +109,7 @@ export function QuestionVisual({ question: q, solved }: QuestionVisualProps) {
           <span aria-hidden="true" className={symbol}>
             =
           </span>
-          <span aria-hidden="true" className="text-5xl font-black">
+          <span aria-hidden="true" className="text-5xl font-display font-semibold">
             {q.total}
           </span>
         </div>

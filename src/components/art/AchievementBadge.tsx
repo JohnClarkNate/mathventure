@@ -40,7 +40,7 @@ export function AchievementBadge({ id, earned, className = 'size-20' }: Achievem
       aria-hidden="true"
       className={`relative grid shrink-0 place-items-center rounded-full border-[6px] ${className} ${
         earned
-          ? 'border-sun-dark bg-sun text-ink shadow-[0_4px_0_var(--color-sun-dark)] contrast:border-black contrast:bg-white contrast:shadow-none'
+          ? 'border-sun-dark bg-sun text-ink shadow-card contrast:border-black contrast:bg-white contrast:shadow-none'
           : 'border-dashed border-line bg-paper-dark text-ink-soft contrast:border-black contrast:bg-white contrast:text-black'
       }`}
     >

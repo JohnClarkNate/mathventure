@@ -11,7 +11,7 @@ export const fil: Record<TextKey, string> = {
   'nav.map': 'Mapa',
   'nav.settings': 'Mga Setting',
   'nav.mainMenu': 'Pangunahing menu',
-  'nav.switchLearner': 'Palitan ang mag-aaral. Naglalaro ngayon: {name}',
+  'nav.switchLearner': 'Palitan ang manlalaro. Naglalaro ngayon: {name}',
 
   'xp.amount': '{xp} XP',
 
@@ -20,7 +20,7 @@ export const fil: Record<TextKey, string> = {
   'profiles.choose': 'Maglaro bilang si {name}',
   'profiles.current': 'Naglalaro ngayon',
 
-  'map.title': 'Hi, {name}!',
+  'map.title': 'Kumusta, {name}!',
   'map.intro': 'Pumili ng lugar na tutuklasin.',
   'map.places': 'Mga lugar na tutuklasin',
   'map.stars': '{stars} sa {max} bituin',
@@ -49,7 +49,7 @@ export const fil: Record<TextKey, string> = {
   'levelDesc.counting.intermediate': 'Magbilang ng 1 hanggang 10',
   'levelDesc.counting.advanced': 'Magbilang ng 11 hanggang 20',
   'levelDesc.shapes.beginner': 'Bilog, parisukat, tatsulok',
-  'levelDesc.shapes.intermediate': 'Dagdag ang parihaba at hugis-itlog',
+  'levelDesc.shapes.intermediate': 'Kasama na ang parihaba at hugis-itlog',
   'levelDesc.shapes.advanced': 'Bituin, diyamante at mga gilid',
   'levelDesc.addition.beginner': 'Magdagdag hanggang 5',
   'levelDesc.addition.intermediate': 'Magdagdag hanggang 10',
@@ -121,8 +121,8 @@ export const fil: Record<TextKey, string> = {
   'sides.count': '{n} gilid',
 
   'alt.objects': '{count} {object}',
-  'alt.sum': '{a} {objectA} dagdag ang {b} {objectB}',
-  'alt.missingPart': '{a} {object} dagdag ang ilan para maging {total}',
+  'alt.sum': '{a} {objectA} at {b} {objectB}',
+  'alt.missingPart': '{a} {object} at ilan pa para maging {total}',
   'alt.blank': 'patlang',
   'alt.shape': 'isang {shape}',
   'alt.sequence': 'Mga numero: {list}',
@@ -145,7 +145,7 @@ export const fil: Record<TextKey, string> = {
   'complete.title': 'Tapos na ang antas!',
   'complete.passed': 'Pumasa ka!',
   'complete.notPassed': 'Kailangan ng {needed} na tama sa unang subok para pumasa.',
-  'complete.thisTime': 'Ngayon: {correct} sa {total}',
+  'complete.thisTime': 'Ngayong laro: {correct} sa {total}',
   'complete.best': 'Pinakamahusay: {correct} sa {total}',
   'complete.xp': '+{xp} XP',
   'complete.bestKept': 'Napanatili ang pinakamataas na iskor',
@@ -178,6 +178,23 @@ export const fil: Record<TextKey, string> = {
 
   'common.on': 'Bukas',
   'common.off': 'Sarado',
+  'common.xOfY': '{x} sa {y}',
+
+  'nav.progress': 'Progreso',
+  'progress.title': 'Progreso ni {name}',
+  'progress.xp': 'Kabuuang XP',
+  'progress.stars': 'Mga bituin',
+  'progress.notPlayed': 'Hindi pa nalalaro',
+  'progress.open': 'Pumunta sa {place}',
+
+  'settings.reset.heading': 'Magsimula ulit',
+  'settings.reset.desc': 'Burahin ang lahat ng XP, bituin at badge ni {name}.',
+  'settings.reset.button': 'I-reset ang progreso',
+  'reset.title': 'I-reset ang progreso ni {name}?',
+  'reset.body': 'Mabubura ang XP, bituin at badge ni {name}. Hindi na ito maibabalik.',
+  'reset.cancel': 'Kanselahin',
+  'reset.confirm': 'Oo, i-reset',
+  'reset.done': 'Na-reset na ang progreso ni {name}.',
 
   'storage.warning': 'Hindi mai-save ang progreso sa device na ito. Mawawala ito kapag isinara ang pahina.',
 

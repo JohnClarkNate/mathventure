@@ -1,4 +1,4 @@
-import { House, Map as MapIcon, Settings, Trophy } from 'lucide-react'
+import { ChartColumn, House, Map as MapIcon, Settings, Trophy } from 'lucide-react'
 import { Link } from 'react-router'
 import { useT } from '../../i18n/useT'
 import { useProfile } from '../../state/contexts'
@@ -22,6 +22,7 @@ export function AppHeader() {
             <>
               <NavItem to="/map" icon={MapIcon} label={t('nav.map')} />
               <NavItem to="/achievements" icon={Trophy} label={t('nav.badges')} />
+              <NavItem to="/progress" icon={ChartColumn} label={t('nav.progress')} />
             </>
           ) : (
             <NavItem to="/" icon={House} label={t('nav.home')} />
@@ -35,9 +36,9 @@ export function AppHeader() {
             <Link
               to="/profiles"
               aria-label={t('nav.switchLearner', { name: activeProfile.name })}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full py-1 pr-4 pl-1 font-extrabold hover:bg-paper-dark"
+              className="inline-flex min-h-12 items-center gap-2 rounded-full py-1 pr-4 pl-1 font-bold hover:bg-paper-dark"
             >
-              <Avatar color={activeProfile.avatarColor} className="size-10" />
+              <Avatar character={activeProfile.character} className="size-10" />
               <span aria-hidden="true">{activeProfile.name}</span>
             </Link>
           </div>
