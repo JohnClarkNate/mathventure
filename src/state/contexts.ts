@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react'
+import type { MascotShape } from '../content/mascots'
 import type { Profile } from '../content/profiles'
 import type { Attempt, AttemptOutcome } from '../logic/rewards'
 import type { LevelId, SubjectId } from '../types/content'
@@ -37,4 +38,9 @@ export function useProfile(): ProfileContextValue {
   const value = useContext(ProfileContext)
   if (!value) throw new Error('useProfile must be used inside <AppDataProvider>')
   return value
+}
+
+/** The active learner's shape character, their buddy in lessons. */
+export function useBuddy(): MascotShape {
+  return useProfile().activeProfile?.character ?? 'circle'
 }

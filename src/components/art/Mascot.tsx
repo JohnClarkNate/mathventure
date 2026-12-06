@@ -108,7 +108,7 @@ const LAYOUTS: Record<MascotShape, Layout> = {
 const INK = '#2b2420'
 
 /**
- * One of the four Mathventure shape characters (Bilog, Kwadi, Tatsi, Haba), flat 2D, in four poses.
+ * One of the four Mathventure shape characters (circle, square, triangle, rectangle), flat 2D, in four poses.
  * They share the face, arms, feet and satchel, placed by each shape's layout.
  * Every shape and pose uses the same viewBox, so they line up side by side.
  */

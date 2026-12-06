@@ -1,19 +1,18 @@
-export const AVATAR_COLORS = ['sky', 'leaf', 'sun', 'berry'] as const
-export type AvatarColor = (typeof AVATAR_COLORS)[number]
+import type { MascotShape } from './mascots'
 
 export interface Profile {
   id: string
   /** A proper name; not translated. */
   name: string
-  /** Set separately from the name. */
-  avatarColor: AvatarColor
+  /** The learner's shape character, used for the avatar and as their buddy in lessons. */
+  character: MascotShape
 }
 
 export const PROFILES: readonly Profile[] = [
-  { id: 'sunny', name: 'Sunny', avatarColor: 'sky' },
-  { id: 'pip', name: 'Pip', avatarColor: 'leaf' },
-  { id: 'coco', name: 'Coco', avatarColor: 'berry' },
-  { id: 'milo', name: 'Milo', avatarColor: 'sun' },
+  { id: 'sunny', name: 'Sunny', character: 'circle' },
+  { id: 'pip', name: 'Pip', character: 'triangle' },
+  { id: 'coco', name: 'Coco', character: 'square' },
+  { id: 'milo', name: 'Milo', character: 'rectangle' },
 ]
 
 export function findProfile(id: string | null | undefined): Profile | null {

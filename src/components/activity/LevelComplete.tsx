@@ -5,10 +5,11 @@ import { findAchievement } from '../../content/achievements'
 import { LEVEL_NAME_KEYS } from '../../content/subjects'
 import { useT } from '../../i18n/useT'
 import { nextLevel } from '../../logic/progression'
+import { useBuddy } from '../../state/contexts'
 import type { Attempt, AttemptOutcome } from '../../logic/rewards'
 import type { LevelId, SubjectId } from '../../types/content'
 import { AchievementBadge } from '../art/AchievementBadge'
-import { Owl } from '../art/Owl'
+import { Mascot } from '../art/Mascot'
 import { buttonClasses } from '../ui/buttonStyles'
 import { StarRating } from '../ui/StarRating'
 
@@ -24,6 +25,7 @@ interface LevelCompleteProps {
 export function LevelComplete({ subject, level, attempt, outcome, onPlayAgain }: LevelCompleteProps) {
   const t = useT()
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const buddy = useBuddy()
   const { result, xpGained, newAchievements, newlyUnlocked } = outcome
   const needed = Math.ceil((attempt.total * 80) / 100)
   // The next level is open once this one has ever been passed.
@@ -36,7 +38,7 @@ export function LevelComplete({ subject, level, attempt, outcome, onPlayAgain }:
 
   return (
     <section className="flex flex-col items-center gap-5 rounded-card bg-surface p-6 text-center shadow-[0_6px_0_var(--color-line)] contrast:border-[3px] contrast:border-black contrast:shadow-none sm:p-10">
-      <Owl pose="happy" className="h-28 w-auto simple:hidden sm:h-36" />
+      <Mascot shape={buddy} pose="happy" className="h-28 w-auto simple:hidden sm:h-36" />
       <h2 ref={headingRef} tabIndex={-1} className="text-4xl font-black outline-none sm:text-5xl">
         {t('complete.title')}
       </h2>

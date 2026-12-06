@@ -52,7 +52,7 @@ export function Profiles() {
                       {t('profiles.current')}
                     </span>
                   )}
-                  <Avatar color={profile.avatarColor} className="size-24 sm:size-32 simple:size-20" />
+                  <Avatar character={profile.character} className="size-24 sm:size-32 simple:size-20" />
                   <span className="text-2xl font-black">{profile.name}</span>
                   <XpBadge xp={progressFor(profile.id).xp} />
                 </button>

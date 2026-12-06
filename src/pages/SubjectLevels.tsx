@@ -1,13 +1,13 @@
 import { ArrowLeft, CircleCheck, Lock } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router'
-import { Owl } from '../components/art/Owl'
+import { Mascot } from '../components/art/Mascot'
 import { buttonClasses } from '../components/ui/buttonStyles'
 import { PageHeading } from '../components/ui/PageHeading'
 import { StarRating } from '../components/ui/StarRating'
 import { LEVEL_NAME_KEYS, findSubject } from '../content/subjects'
 import { useT } from '../i18n/useT'
 import { isLevelUnlocked, levelResult, previousLevel } from '../logic/progression'
-import { useProfile } from '../state/contexts'
+import { useBuddy, useProfile } from '../state/contexts'
 import { LEVEL_ORDER } from '../types/content'
 
 /** One subject's three levels, showing locked, open and completed states. */
@@ -15,6 +15,7 @@ export function SubjectLevels() {
   const t = useT()
   const { subjectId } = useParams()
   const { progress } = useProfile()
+  const buddy = useBuddy()
   const subject = findSubject(subjectId)
   if (!subject) return <Navigate to="/map" replace />
 
@@ -29,7 +30,7 @@ export function SubjectLevels() {
       </Link>
 
       <div className="flex items-center gap-4">
-        <Owl pose="encouraging" className="h-24 w-auto shrink-0 simple:hidden sm:h-28" />
+        <Mascot shape={buddy} pose="encouraging" className="h-24 w-auto shrink-0 simple:hidden sm:h-28" />
         <div className="flex flex-col gap-1">
           <PageHeading title={t(subject.placeKey)} />
           <p className="text-xl text-ink-soft contrast:text-black">{t(subject.nameKey)}</p>

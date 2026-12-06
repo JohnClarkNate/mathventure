@@ -1,15 +1,15 @@
 // Development-only page for reviewing illustrations. Not included in production builds.
 import { CountableObject } from '../../components/art/CountableObject'
-import { Mascot } from '../../components/art/Mascot'
-import { Owl, type OwlPose } from '../../components/art/Owl'
-import { MASCOT_NAMES, MASCOT_SHAPES } from '../../content/mascots'
-import { OWL_AVATAR, SHAPE_COLORS, type ShapeColor } from '../../components/art/palette'
+import { Mascot, type MascotPose } from '../../components/art/Mascot'
+import { Avatar } from '../../components/art/Avatar'
+import { MASCOT_SHAPES } from '../../content/mascots'
+import { SHAPE_COLORS, type ShapeColor } from '../../components/art/palette'
 import { Shape } from '../../components/art/Shape'
 import { TensFrame } from '../../components/art/TensFrame'
-import { AVATAR_COLORS } from '../../content/profiles'
+import { PROFILES } from '../../content/profiles'
 import { OBJECT_IDS, SHAPE_IDS } from '../../types/content'
 
-const POSES: OwlPose[] = ['idle', 'happy', 'thinking', 'encouraging']
+const POSES: MascotPose[] = ['idle', 'happy', 'thinking', 'encouraging']
 
 export default function ArtGallery() {
   return (
@@ -24,7 +24,7 @@ export default function ArtGallery() {
               <figure key={`${shape}-${pose}`} className="flex flex-col items-center rounded-card bg-surface p-3">
                 <Mascot shape={shape} pose={pose} ground className="h-36 w-auto" />
                 <figcaption className="font-bold">
-                  {MASCOT_NAMES[shape]} · {pose}
+                  {shape} · {pose}
                 </figcaption>
               </figure>
             )),
@@ -36,27 +36,14 @@ export default function ArtGallery() {
             <Mascot key={shape} shape={shape} ground className="h-32 w-auto" />
           ))}
         </div>
-        <h3 className="mt-6 mb-2 text-xl font-black">Small sizes (avatars)</h3>
-        <div className="flex flex-wrap items-end gap-4 rounded-card bg-surface p-4">
-          {MASCOT_SHAPES.map((shape) => (
-            <Mascot key={shape} shape={shape} className="h-12 w-auto" />
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="mb-3 text-2xl font-black">Owl poses (old, for comparison)</h2>
-        <div className="flex flex-wrap gap-6">
-          {POSES.map((pose) => (
-            <figure key={pose} className="flex flex-col items-center rounded-card bg-surface p-4">
-              <Owl pose={pose} branch className="h-44 w-auto" />
-              <figcaption className="font-bold">{pose}</figcaption>
+        <h3 className="mt-6 mb-2 text-xl font-black">Profile avatars</h3>
+        <div className="flex flex-wrap items-center gap-6 rounded-card bg-surface p-4">
+          {PROFILES.map((p) => (
+            <figure key={p.id} className="flex flex-col items-center gap-2">
+              <Avatar character={p.character} className="size-24" />
+              <Avatar character={p.character} className="size-10" />
+              <figcaption className="font-bold">{p.name}</figcaption>
             </figure>
-          ))}
-        </div>
-        <div className="mt-4 flex flex-wrap gap-6">
-          {AVATAR_COLORS.map((color) => (
-            <Owl key={color} pose="happy" colors={OWL_AVATAR[color]} className="h-24 w-auto" />
           ))}
         </div>
       </section>

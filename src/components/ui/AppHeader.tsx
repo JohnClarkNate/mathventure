@@ -38,7 +38,7 @@ export function AppHeader() {
               aria-label={t('nav.switchLearner', { name: activeProfile.name })}
               className="inline-flex min-h-12 items-center gap-2 rounded-full py-1 pr-4 pl-1 font-extrabold hover:bg-paper-dark"
             >
-              <Avatar color={activeProfile.avatarColor} className="size-10" />
+              <Avatar character={activeProfile.character} className="size-10" />
               <span aria-hidden="true">{activeProfile.name}</span>
             </Link>
           </div>

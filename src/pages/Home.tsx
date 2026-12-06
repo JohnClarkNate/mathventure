@@ -1,9 +1,10 @@
 import { Settings } from 'lucide-react'
 import { Link } from 'react-router'
-import { Owl } from '../components/art/Owl'
+import { Mascot } from '../components/art/Mascot'
 import { buttonClasses } from '../components/ui/buttonStyles'
 import { NavItem } from '../components/ui/NavItem'
 import { PageHeading } from '../components/ui/PageHeading'
+import { MASCOT_SHAPES } from '../content/mascots'
 import { useT } from '../i18n/useT'
 
 export function Home() {
@@ -15,7 +16,11 @@ export function Home() {
       </nav>
 
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 px-4 pb-16 text-center">
-        <Owl branch className="h-56 w-auto sm:h-72 simple:h-40" />
+        <div className="grid w-full max-w-xl grid-cols-4 items-end simple:max-w-sm">
+          {MASCOT_SHAPES.map((shape) => (
+            <Mascot key={shape} shape={shape} ground className="h-auto w-full" />
+          ))}
+        </div>
         <div className="flex flex-col gap-3">
           <PageHeading title={t('app.title')} className="text-5xl sm:text-6xl" />
           <p className="text-xl text-ink-soft contrast:text-black sm:text-2xl">{t('home.tagline')}</p>
