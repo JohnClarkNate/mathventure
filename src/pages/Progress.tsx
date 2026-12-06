@@ -45,7 +45,7 @@ export function Progress() {
             />
             <div className="flex flex-col-reverse">
               <dt className="font-bold text-ink-soft contrast:text-black">{label}</dt>
-              <dd className="text-2xl font-black">{value}</dd>
+              <dd className="text-2xl font-display font-semibold">{value}</dd>
             </div>
           </div>
         ))}
@@ -61,13 +61,13 @@ export function Progress() {
               className="flex flex-col gap-3 rounded-card bg-surface p-5 shadow-card contrast:border-[3px] contrast:border-black contrast:shadow-none"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 id={`progress-${subject.id}`} className="text-2xl font-black">
+                <h2 id={`progress-${subject.id}`} className="text-2xl font-display font-semibold">
                   {t(subject.placeKey)}
-                  <span className="block text-base font-bold text-ink-soft contrast:text-black">
+                  <span className="block font-sans text-base font-bold text-ink-soft contrast:text-black">
                     {t(subject.nameKey)}
                   </span>
                 </h2>
-                <p className="font-extrabold">{t('map.stars', { stars, max })}</p>
+                <p className="font-bold">{t('map.stars', { stars, max })}</p>
               </div>
 
               <ul className="flex flex-col divide-y-2 divide-line contrast:divide-black">
@@ -76,7 +76,7 @@ export function Progress() {
                   const unlocked = isLevelUnlocked(progress, subject.id, level)
                   return (
                     <li key={level} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
-                      <span className="text-lg font-extrabold">{t(LEVEL_NAME_KEYS[level])}</span>
+                      <span className="text-lg font-bold">{t(LEVEL_NAME_KEYS[level])}</span>
                       {result?.completed ? (
                         <span className="flex items-center gap-3">
                           <StarRating stars={result.stars} className="size-6" />
@@ -99,7 +99,7 @@ export function Progress() {
 
               <Link
                 to={`/subject/${subject.id}`}
-                className="inline-flex min-h-12 items-center gap-2 self-start rounded-btn px-2 font-extrabold text-primary-dark hover:bg-paper-dark contrast:text-black"
+                className="inline-flex min-h-12 items-center gap-2 self-start rounded-btn px-2 font-bold text-primary-dark hover:bg-paper-dark contrast:text-black"
               >
                 {t('progress.open', { place: t(subject.placeKey) })}
                 <ArrowRight aria-hidden="true" className="size-5" />

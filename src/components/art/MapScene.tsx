@@ -83,7 +83,7 @@ function NumberHill() {
       {/* signpost with numbers */}
       <rect x="216" y="352" width="8" height="46" rx="3" fill="#6b4a2b" />
       <rect x="180" y="330" width="82" height="34" rx="8" fill="#f3d9a4" stroke="#a0673a" strokeWidth="4" />
-      <text x="221" y="356" textAnchor="middle" fontFamily="Nunito, sans-serif" fontWeight="900" fontSize="24" fill="#7a4a26">
+      <text x="221" y="356" textAnchor="middle" fontFamily="Fredoka, sans-serif" fontWeight="600" fontSize="24" fill="#7a4a26">
         1 2 3
       </text>
     </g>

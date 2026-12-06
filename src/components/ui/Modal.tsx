@@ -40,7 +40,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
       }}
       className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-card bg-surface p-6 text-ink shadow-2xl backdrop:bg-ink/50 contrast:border-[3px] contrast:border-black contrast:text-black sm:p-8"
     >
-      <h2 id={titleId} className="mb-3 text-2xl font-black">
+      <h2 id={titleId} className="mb-3 text-2xl font-display font-semibold">
         {title}
       </h2>
       {children}

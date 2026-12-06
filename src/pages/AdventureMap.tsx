@@ -56,15 +56,15 @@ export function AdventureMap() {
                 >
                   <span
                     aria-hidden="true"
-                    className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-lg font-black text-white contrast:bg-black"
+                    className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-lg font-display font-semibold text-white contrast:bg-black"
                   >
                     {index + 1}
                   </span>
                   <span className="flex flex-col leading-tight">
-                    <span className="text-lg font-black">{t(subject.placeKey)}</span>
+                    <span className="text-lg font-display font-semibold">{t(subject.placeKey)}</span>
                     <span className="text-ink-soft contrast:text-black">{t(subject.nameKey)}</span>
                   </span>
-                  <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-sun-soft px-2 py-1 font-extrabold contrast:border-2 contrast:border-black contrast:bg-white">
+                  <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-sun-soft px-2 py-1 font-bold contrast:border-2 contrast:border-black contrast:bg-white">
                     <Star
                       aria-hidden="true"
                       className="size-4 fill-sun text-sun-dark contrast:fill-black contrast:text-black"

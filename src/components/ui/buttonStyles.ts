@@ -2,7 +2,7 @@ type Variant = 'primary' | 'secondary' | 'danger'
 type Size = 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-extrabold no-underline ' +
+  'inline-flex items-center justify-center gap-2 rounded-full font-bold no-underline ' +
   'shadow-button transition-[background-color,transform] active:scale-[0.98] ' +
   'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 ' +
   'contrast:border-[3px] contrast:border-black contrast:shadow-none'

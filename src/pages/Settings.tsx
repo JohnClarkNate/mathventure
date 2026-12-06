@@ -32,12 +32,12 @@ export function Settings() {
       <PageHeading title={t('settings.title')} />
 
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-3 text-2xl font-black">{t('settings.language')}</legend>
+        <legend className="mb-3 text-2xl font-display font-semibold">{t('settings.language')}</legend>
         <div className="grid grid-cols-2 gap-3">
           {LANGUAGES.map((lang) => (
             <label
               key={lang.id}
-              className="flex min-h-16 cursor-pointer items-center justify-center gap-3 rounded-card border-4 border-transparent bg-surface px-4 text-xl font-extrabold has-checked:border-primary has-checked:bg-primary-soft has-focus-visible:outline-4 has-focus-visible:outline-focus contrast:border-black contrast:has-checked:bg-black contrast:has-checked:text-white"
+              className="flex min-h-16 cursor-pointer items-center justify-center gap-3 rounded-card border-4 border-transparent bg-surface px-4 text-xl font-bold has-checked:border-primary has-checked:bg-primary-soft has-focus-visible:outline-4 has-focus-visible:outline-focus contrast:border-black contrast:has-checked:bg-black contrast:has-checked:text-white"
             >
               <input
                 type="radio"
@@ -55,7 +55,7 @@ export function Settings() {
       </fieldset>
 
       <section aria-labelledby="settings-options" className="flex flex-col gap-3">
-        <h2 id="settings-options" className="text-2xl font-black">
+        <h2 id="settings-options" className="text-2xl font-display font-semibold">
           {t('settings.options')}
         </h2>
         {TOGGLE_SETTINGS.map((key) => (
@@ -82,7 +82,7 @@ function ResetProgress({ name, onReset }: { name: string; onReset: () => void })
 
   return (
     <section aria-labelledby="settings-reset" className="flex flex-col gap-3">
-      <h2 id="settings-reset" className="text-2xl font-black">
+      <h2 id="settings-reset" className="text-2xl font-display font-semibold">
         {t('settings.reset.heading')}
       </h2>
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-card bg-surface p-4 contrast:border-[3px] contrast:border-black">
@@ -99,7 +99,7 @@ function ResetProgress({ name, onReset }: { name: string; onReset: () => void })
           {t('settings.reset.button')}
         </button>
       </div>
-      <p role="status" className="min-h-6 font-extrabold text-correct contrast:text-black">
+      <p role="status" className="min-h-6 font-bold text-correct contrast:text-black">
         {done ? t('reset.done', { name }) : ''}
       </p>
 

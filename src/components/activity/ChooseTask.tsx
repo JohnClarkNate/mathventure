@@ -56,7 +56,7 @@ export function ChooseTask({ question: q, state, dispatch, seed }: ChooseTaskPro
           // Compare: each number with its objects below, so size can be seen as well as read.
           content = (
             <span className="flex flex-col items-center gap-2">
-              <span className="text-4xl font-black sm:text-5xl">{option}</span>
+              <span className="text-4xl font-display font-semibold sm:text-5xl">{option}</span>
               <ObjectGroup object="block" count={option} size="size-5 sm:size-6" />
             </span>
           )
@@ -64,12 +64,12 @@ export function ChooseTask({ question: q, state, dispatch, seed }: ChooseTaskPro
           // Above 10: base-ten blocks (a rod per ten, cubes for the ones).
           content = (
             <span className="flex flex-col items-center gap-2">
-              <span className="text-4xl font-black sm:text-5xl">{option}</span>
+              <span className="text-4xl font-display font-semibold sm:text-5xl">{option}</span>
               <BaseTenBlocks count={option} />
             </span>
           )
         } else {
-          content = <span className="text-4xl font-black sm:text-5xl">{option}</span>
+          content = <span className="text-4xl font-display font-semibold sm:text-5xl">{option}</span>
         }
         return (
           <button

@@ -16,7 +16,7 @@ export function NavItem({ to, icon: Icon, label }: NavItemProps) {
     <NavLink
       to={to}
       className={({ isActive }) =>
-        `inline-flex min-h-12 min-w-12 flex-col items-center justify-center gap-0.5 rounded-btn px-2 py-1 text-sm font-extrabold sm:flex-row sm:gap-2 sm:px-3 sm:text-base ${
+        `inline-flex min-h-12 min-w-12 flex-col items-center justify-center gap-0.5 rounded-btn px-2 py-1 text-sm font-bold sm:flex-row sm:gap-2 sm:px-3 sm:text-base ${
           isActive
             ? 'bg-primary-soft text-primary-dark contrast:bg-black contrast:text-white'
             : 'text-ink hover:bg-paper-dark contrast:text-black'

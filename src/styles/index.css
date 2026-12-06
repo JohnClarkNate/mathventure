@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Nunito", system-ui, sans-serif;
+  /* Andika is designed for early readers; Fredoka is a soft, rounded display face. */
+  --font-sans: "Andika", system-ui, sans-serif;
+  --font-display: "Fredoka", "Andika", system-ui, sans-serif;
 
   /* Calm, muted palette: no fully saturated colors. */
   --color-ink: #26211d;

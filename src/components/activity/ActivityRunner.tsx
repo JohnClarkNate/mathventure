@@ -90,7 +90,7 @@ export function ActivityRunner({ questions, onFinished }: ActivityRunnerProps) {
     <div className="flex flex-col gap-5">
       {/* progress */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-lg font-extrabold">{t('activity.progress', { n: state.index + 1, total })}</p>
+        <p className="text-lg font-bold">{t('activity.progress', { n: state.index + 1, total })}</p>
         <ol aria-hidden="true" className="flex gap-2 simple:hidden">
           {questions.map((q, i) => (
             <li
@@ -115,7 +115,7 @@ export function ActivityRunner({ questions, onFinished }: ActivityRunnerProps) {
               ref={promptRef}
               tabIndex={-1}
               aria-describedby={howToId}
-              className="text-2xl font-black outline-none sm:text-3xl"
+              className="text-2xl font-display font-semibold outline-none sm:text-3xl"
             >
               {promptText(t, question)}
             </h2>

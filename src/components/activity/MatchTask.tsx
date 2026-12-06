@@ -43,7 +43,7 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
   return (
     <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-4 sm:gap-8">
       <div role="group" aria-label={t('activity.numbers')} className="flex flex-col gap-3">
-        <p aria-hidden="true" className="text-center font-extrabold text-ink-soft contrast:text-black">
+        <p aria-hidden="true" className="text-center font-bold text-ink-soft contrast:text-black">
           {t('activity.numbers')}
         </p>
         {left.map((n, i) => {
@@ -69,7 +69,7 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
                 if (isDragClick()) return
                 dispatch({ type: 'selectLeft', value })
               }}
-              className={`${cell} touch-none text-4xl font-black select-none ${
+              className={`${cell} touch-none text-4xl font-display font-semibold select-none ${
                 matched
                   ? 'border-correct bg-correct-soft contrast:border-black'
                   : selected
@@ -88,7 +88,7 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
       </div>
 
       <div role="group" aria-label={t('activity.groups')} className="flex flex-col gap-3">
-        <p aria-hidden="true" className="text-center font-extrabold text-ink-soft contrast:text-black">
+        <p aria-hidden="true" className="text-center font-bold text-ink-soft contrast:text-black">
           {t('activity.groups')}
         </p>
         {right.map((n, i) => {
@@ -123,7 +123,7 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
               {matched && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-1 left-1.5 rounded-full bg-correct px-2 text-sm font-black text-white contrast:bg-black"
+                  className="absolute top-1 left-1.5 rounded-full bg-correct px-2 text-sm font-display font-semibold text-white contrast:bg-black"
                 >
                   {n}
                 </span>
@@ -138,7 +138,7 @@ export function MatchTask({ question: q, state, dispatch, seed }: MatchTaskProps
       {drag && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-50 grid size-20 -translate-x-1/2 -translate-y-[115%] place-items-center rounded-card border-4 border-primary bg-surface text-4xl font-black shadow-xl contrast:border-black"
+          className="pointer-events-none fixed z-50 grid size-20 -translate-x-1/2 -translate-y-[115%] place-items-center rounded-card border-4 border-primary bg-surface text-4xl font-display font-semibold shadow-xl contrast:border-black"
           style={{ left: drag.x, top: drag.y }}
         >
           {drag.value}

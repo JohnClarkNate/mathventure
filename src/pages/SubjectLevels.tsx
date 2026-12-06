@@ -23,7 +23,7 @@ export function SubjectLevels() {
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6">
       <Link
         to="/map"
-        className="inline-flex min-h-12 items-center gap-2 self-start rounded-btn px-2 font-extrabold text-primary-dark hover:bg-paper-dark contrast:text-black"
+        className="inline-flex min-h-12 items-center gap-2 self-start rounded-btn px-2 font-bold text-primary-dark hover:bg-paper-dark contrast:text-black"
       >
         <ArrowLeft aria-hidden="true" className="size-6" />
         {t('subjectPage.back')}
@@ -60,19 +60,19 @@ export function SubjectLevels() {
                 <div className="flex items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className={`grid size-10 shrink-0 place-items-center rounded-full text-xl font-black ${
+                    className={`grid size-10 shrink-0 place-items-center rounded-full text-xl font-display font-semibold ${
                       unlocked ? 'bg-primary text-white contrast:bg-black' : 'bg-line text-ink-soft'
                     }`}
                   >
                     {index + 1}
                   </span>
-                  <h3 className="text-2xl font-black">{levelName}</h3>
+                  <h3 className="text-2xl font-display font-semibold">{levelName}</h3>
                 </div>
                 <p className="text-lg text-ink-soft contrast:text-black">{t(subject.levelKeys[level])}</p>
 
                 {!unlocked && prev && (
                   <div className="mt-auto flex flex-col gap-1">
-                    <p className="inline-flex items-center gap-2 text-lg font-extrabold">
+                    <p className="inline-flex items-center gap-2 text-lg font-bold">
                       <Lock aria-hidden="true" className="size-6" />
                       {t('level.locked')}
                     </p>
@@ -89,7 +89,7 @@ export function SubjectLevels() {
                       {t('level.best', { correct: result.bestCorrect, total: result.total })}
                     </p>
                     {result.passed && (
-                      <p className="inline-flex items-center gap-1.5 font-extrabold text-correct contrast:text-black">
+                      <p className="inline-flex items-center gap-1.5 font-bold text-correct contrast:text-black">
                         <CircleCheck aria-hidden="true" className="size-5" />
                         {t('level.passed')}
                       </p>

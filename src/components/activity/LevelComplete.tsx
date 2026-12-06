@@ -39,21 +39,21 @@ export function LevelComplete({ subject, level, attempt, outcome, onPlayAgain }:
   return (
     <section className="flex flex-col items-center gap-5 rounded-card bg-surface p-6 text-center shadow-card contrast:border-[3px] contrast:border-black contrast:shadow-none sm:p-10">
       <Mascot shape={buddy} pose="happy" className="h-28 w-auto simple:hidden sm:h-36" />
-      <h2 ref={headingRef} tabIndex={-1} className="text-4xl font-black outline-none sm:text-5xl">
+      <h2 ref={headingRef} tabIndex={-1} className="text-4xl font-display font-semibold outline-none sm:text-5xl">
         {t('complete.title')}
       </h2>
 
       <StarRating stars={result.stars} className="size-12 sm:size-14" />
 
       <div className="flex flex-col gap-1 text-xl">
-        <p className="font-extrabold">{t('complete.thisTime', { correct: attempt.correct, total: attempt.total })}</p>
+        <p className="font-bold">{t('complete.thisTime', { correct: attempt.correct, total: attempt.total })}</p>
         <p className="text-ink-soft contrast:text-black">
           {t('complete.best', { correct: result.bestCorrect, total: result.total })}
         </p>
       </div>
 
       {result.passed ? (
-        <p className="inline-flex items-center gap-2 text-xl font-extrabold text-correct contrast:text-black">
+        <p className="inline-flex items-center gap-2 text-xl font-bold text-correct contrast:text-black">
           <CircleCheck aria-hidden="true" className="size-7" />
           {t('complete.passed')}
         </p>
@@ -61,12 +61,12 @@ export function LevelComplete({ subject, level, attempt, outcome, onPlayAgain }:
         <p className="text-lg font-bold">{t('complete.notPassed', { needed })}</p>
       )}
 
-      <p className="rounded-full bg-sun-soft px-5 py-2 text-2xl font-black contrast:border-[3px] contrast:border-black contrast:bg-white">
+      <p className="rounded-full bg-sun-soft px-5 py-2 text-2xl font-display font-semibold contrast:border-[3px] contrast:border-black contrast:bg-white">
         {xpGained > 0 ? t('complete.xp', { xp: xpGained }) : t('complete.bestKept')}
       </p>
 
       {newlyUnlocked && (
-        <p className="inline-flex items-center gap-2 text-xl font-extrabold text-primary-dark contrast:text-black">
+        <p className="inline-flex items-center gap-2 text-xl font-bold text-primary-dark contrast:text-black">
           <LockOpen aria-hidden="true" className="size-7" />
           {t('complete.unlocked', { level: t(LEVEL_NAME_KEYS[newlyUnlocked]) })}
         </p>
@@ -74,14 +74,14 @@ export function LevelComplete({ subject, level, attempt, outcome, onPlayAgain }:
 
       {newAchievements.length > 0 && (
         <div className="flex flex-col items-center gap-3">
-          <h3 className="text-2xl font-black">{t('complete.newBadges')}</h3>
+          <h3 className="text-2xl font-display font-semibold">{t('complete.newBadges')}</h3>
           <ul className="flex flex-wrap justify-center gap-4">
             {newAchievements.map((id) => {
               const info = findAchievement(id)
               return (
                 <li key={id} className="flex w-32 flex-col items-center gap-2">
                   <AchievementBadge id={id} earned />
-                  <span className="font-extrabold">{t(info.nameKey)}</span>
+                  <span className="font-bold">{t(info.nameKey)}</span>
                 </li>
               )
             })}

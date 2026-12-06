@@ -34,9 +34,9 @@ export function Achievements() {
               }`}
             >
               <AchievementBadge id={a.id} earned={Boolean(date)} />
-              <h2 className="text-xl font-black">{t(a.nameKey)}</h2>
+              <h2 className="text-xl font-display font-semibold">{t(a.nameKey)}</h2>
               <p className="text-ink-soft contrast:text-black">{t(a.descKey)}</p>
-              <p className={`font-extrabold ${date ? 'text-correct contrast:text-black' : ''}`}>
+              <p className={`font-bold ${date ? 'text-correct contrast:text-black' : ''}`}>
                 {date ? t('badges.earned', { date: dateFormat.format(new Date(date)) }) : t('badges.notYet')}
               </p>
             </li>

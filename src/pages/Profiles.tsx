@@ -48,12 +48,12 @@ export function Profiles() {
                   }`}
                 >
                   {isActive && (
-                    <span className="absolute -top-4 rounded-full bg-primary px-3 py-1 text-sm font-extrabold text-white contrast:bg-black">
+                    <span className="absolute -top-4 rounded-full bg-primary px-3 py-1 text-sm font-bold text-white contrast:bg-black">
                       {t('profiles.current')}
                     </span>
                   )}
                   <Avatar character={profile.character} className="size-24 sm:size-32 simple:size-20" />
-                  <span className="text-2xl font-black">{profile.name}</span>
+                  <span className="text-2xl font-display font-semibold">{profile.name}</span>
                   <XpBadge xp={progressFor(profile.id).xp} />
                 </button>
               </li>
