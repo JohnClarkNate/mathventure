@@ -5,10 +5,12 @@ interface StarRatingProps {
   stars: number
   max?: number
   className?: string
+  /** Pop the stars in one after another. */
+  animated?: boolean
 }
 
 /** Filled and outlined stars, with a text label for screen readers. */
-export function StarRating({ stars, max = 3, className = 'size-8' }: StarRatingProps) {
+export function StarRating({ stars, max = 3, className = 'size-8', animated = false }: StarRatingProps) {
   const t = useT()
   return (
     <span role="img" aria-label={t('stars.label', { stars, max })} className="inline-flex gap-1">
@@ -17,7 +19,8 @@ export function StarRating({ stars, max = 3, className = 'size-8' }: StarRatingP
           key={i}
           aria-hidden="true"
           strokeWidth={2.5}
-          className={`${className} ${
+          style={animated ? { animationDelay: `${300 + i * 220}ms` } : undefined}
+          className={`${className} ${animated ? 'animate-pop-in' : ''} ${
             i < stars
               ? 'fill-sun text-sun-dark contrast:fill-black contrast:text-black'
               : 'fill-transparent text-line contrast:text-black'

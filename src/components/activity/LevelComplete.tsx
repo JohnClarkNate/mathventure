@@ -43,7 +43,7 @@ export function LevelComplete({ subject, level, attempt, outcome, onPlayAgain }:
         {t('complete.title')}
       </h2>
 
-      <StarRating stars={result.stars} className="size-12 sm:size-14" />
+      <StarRating stars={result.stars} animated className="size-12 sm:size-14" />
 
       <div className="flex flex-col gap-1 text-xl">
         <p className="font-bold">{t('complete.thisTime', { correct: attempt.correct, total: attempt.total })}</p>
@@ -61,7 +61,7 @@ export function LevelComplete({ subject, level, attempt, outcome, onPlayAgain }:
         <p className="text-lg font-bold">{t('complete.notPassed', { needed })}</p>
       )}
 
-      <p className="rounded-full bg-sun-soft px-5 py-2 text-2xl font-display font-semibold contrast:border-[3px] contrast:border-black contrast:bg-white">
+      <p className="animate-pop-in rounded-full bg-sun-soft px-5 py-2 text-2xl [animation-delay:1s] font-display font-semibold contrast:border-[3px] contrast:border-black contrast:bg-white">
         {xpGained > 0 ? t('complete.xp', { xp: xpGained }) : t('complete.bestKept')}
       </p>
 
@@ -79,7 +79,7 @@ export function LevelComplete({ subject, level, attempt, outcome, onPlayAgain }:
             {newAchievements.map((id) => {
               const info = findAchievement(id)
               return (
-                <li key={id} className="flex w-32 flex-col items-center gap-2">
+                <li key={id} className="flex w-32 animate-pop-in flex-col items-center gap-2 [animation-delay:1.2s]">
                   <AchievementBadge id={id} earned />
                   <span className="font-bold">{t(info.nameKey)}</span>
                 </li>

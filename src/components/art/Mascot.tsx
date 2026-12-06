@@ -1,4 +1,4 @@
-import { useId } from 'react'
+import { useId, type CSSProperties } from 'react'
 import type { MascotShape } from '../../content/mascots'
 import { MASCOT_COLORS } from './palette'
 
@@ -12,6 +12,16 @@ interface MascotProps {
   className?: string
   /** Text alternative. Omit when the mascot is decorative. */
   label?: string
+  /** Breathing, blinking and pose movement. Turned off by the "Less motion" setting. */
+  animated?: boolean
+}
+
+/** Offsets that keep several characters on screen from moving in step. */
+const DELAYS: Record<MascotShape, string> = {
+  circle: '0s',
+  square: '-1.3s',
+  triangle: '-2.4s',
+  rectangle: '-0.7s',
 }
 
 type Point = readonly [number, number]
@@ -112,7 +122,7 @@ const INK = '#2b2420'
  * They share the face, arms, feet and satchel, placed by each shape's layout.
  * Every shape and pose uses the same viewBox, so they line up side by side.
  */
-export function Mascot({ shape, pose = 'idle', ground = false, className, label }: MascotProps) {
+export function Mascot({ shape, pose = 'idle', ground = false, className, label, animated = true }: MascotProps) {
   const clipId = useId()
   const c = MASCOT_COLORS[shape]
   const l = LAYOUTS[shape]
@@ -126,6 +136,7 @@ export function Mascot({ shape, pose = 'idle', ground = false, className, label 
       aria-label={label}
       aria-hidden={label ? undefined : true}
       focusable="false"
+      style={{ '--mascot-delay': DELAYS[shape] } as CSSProperties}
     >
       <defs>
         <clipPath id={clipId}>
@@ -135,29 +146,34 @@ export function Mascot({ shape, pose = 'idle', ground = false, className, label 
 
       {ground && <ellipse cx="100" cy="204" rx="78" ry="7" fill={INK} opacity=".1" />}
 
-      {/* feet, peeking out under the body */}
-      <g fill={c.limb}>
-        <ellipse cx={fx - 22} cy={l.feetY + 4} rx="15" ry="9" />
-        <ellipse cx={fx + 22} cy={l.feetY + 4} rx="15" ry="9" />
+      {/* Keyed by pose so each new pose springs in. */}
+      <g key={pose} className={animated ? 'mascot-pop' : undefined}>
+        <g className={animated ? 'mascot-move' : undefined} data-pose={pose}>
+          {/* feet, peeking out under the body */}
+          <g fill={c.limb}>
+            <ellipse cx={fx - 22} cy={l.feetY + 4} rx="15" ry="9" />
+            <ellipse cx={fx + 22} cy={l.feetY + 4} rx="15" ry="9" />
+          </g>
+
+          {/* body: light from the top left, shade on the right */}
+          <path d={l.body} fill={c.body} />
+          <g clipPath={`url(#${clipId})`}>
+            <ellipse cx={l.right + 6} cy="130" rx="46" ry="130" fill={c.shade} opacity=".5" />
+            <ellipse cx="60" cy="40" rx="50" ry="36" fill="#fff" opacity=".16" />
+          </g>
+
+          <Satchel at={l.bag} />
+          <Face layout={l} pose={pose} cheek={c.cheek} animated={animated} />
+          <Arms layout={l} pose={pose} color={c.limb} animated={animated} />
+
+          {pose === 'thinking' && <ThoughtBubble at={l.bubble} color={c.limb} animated={animated} />}
+        </g>
       </g>
-
-      {/* body: light from the top left, shade on the right */}
-      <path d={l.body} fill={c.body} />
-      <g clipPath={`url(#${clipId})`}>
-        <ellipse cx={l.right + 6} cy="130" rx="46" ry="130" fill={c.shade} opacity=".5" />
-        <ellipse cx="60" cy="40" rx="50" ry="36" fill="#fff" opacity=".16" />
-      </g>
-
-      <Satchel at={l.bag} />
-      <Face layout={l} pose={pose} cheek={c.cheek} />
-      <Arms layout={l} pose={pose} color={c.limb} />
-
-      {pose === 'thinking' && <ThoughtBubble at={l.bubble} color={c.limb} />}
     </svg>
   )
 }
 
-function Face({ layout, pose, cheek }: { layout: Layout; pose: MascotPose; cheek: string }) {
+function Face({ layout, pose, cheek, animated }: { layout: Layout; pose: MascotPose; cheek: string; animated: boolean }) {
   const [fx, fy] = layout.face
   const g = layout.eyeGap
   const my = layout.mouthY
@@ -175,7 +191,7 @@ function Face({ layout, pose, cheek }: { layout: Layout; pose: MascotPose; cheek
     // Thinking: pupils look up and to the side.
     const [dx, dy] = pose === 'thinking' ? [3, -4] : [0, 0]
     eyes = (
-      <g>
+      <g className={animated ? 'mascot-blink' : undefined}>
         <ellipse cx={fx - g + dx} cy={fy + dy} rx="7.5" ry="9" fill={INK} />
         <ellipse cx={fx + g + dx} cy={fy + dy} rx="7.5" ry="9" fill={INK} />
         <circle cx={fx - g + dx - 2.5} cy={fy + dy - 3.5} r="2.6" fill="#fff" />
@@ -234,27 +250,31 @@ function armPath(shoulder: Point, side: -1 | 1, arm: ArmPose, layout: Layout): {
   return { d: `M${sx} ${sy}Q${sx + side * 12} ${sy + 10} ${hand[0]} ${hand[1]}`, hand }
 }
 
-function Arms({ layout, pose, color }: { layout: Layout; pose: MascotPose; color: string }) {
+function Arms({ layout, pose, color, animated }: { layout: Layout; pose: MascotPose; color: string; animated: boolean }) {
   const arms = ARMS[pose]
   const left = armPath(layout.shoulderL, -1, arms.left, layout)
   const right = armPath(layout.shoulderR, 1, arms.right, layout)
+  const waving = pose === 'encouraging'
+  const [sx, sy] = layout.shoulderR
   return (
     <g>
-      <g fill="none" stroke={color} strokeWidth="11" strokeLinecap="round">
-        <path d={left.d} />
-        <path d={right.d} />
+      <path d={left.d} fill="none" stroke={color} strokeWidth="11" strokeLinecap="round" />
+      <circle cx={left.hand[0]} cy={left.hand[1]} r="9" fill={color} />
+      {/* The waving arm swings from its shoulder. */}
+      <g
+        className={waving && animated ? 'mascot-wave' : undefined}
+        style={waving ? { transformBox: 'view-box', transformOrigin: `${sx}px ${sy}px` } : undefined}
+      >
+        <path d={right.d} fill="none" stroke={color} strokeWidth="11" strokeLinecap="round" />
+        <circle cx={right.hand[0]} cy={right.hand[1]} r="9" fill={color} />
+        {waving && (
+          // little motion lines beside the waving hand
+          <g fill="none" stroke={color} strokeWidth="4" strokeLinecap="round">
+            <path d={`M${right.hand[0] + 16} ${right.hand[1] - 10}q6 6 2 14`} />
+            <path d={`M${right.hand[0] + 24} ${right.hand[1] - 18}q9 10 3 24`} />
+          </g>
+        )}
       </g>
-      <g fill={color}>
-        <circle cx={left.hand[0]} cy={left.hand[1]} r="9" />
-        <circle cx={right.hand[0]} cy={right.hand[1]} r="9" />
-      </g>
-      {pose === 'encouraging' && (
-        // little motion lines beside the waving hand
-        <g fill="none" stroke={color} strokeWidth="4" strokeLinecap="round">
-          <path d={`M${right.hand[0] + 16} ${right.hand[1] - 10}q6 6 2 14`} />
-          <path d={`M${right.hand[0] + 24} ${right.hand[1] - 18}q9 10 3 24`} />
-        </g>
-      )}
     </g>
   )
 }
@@ -275,17 +295,18 @@ function Satchel({ at }: { at: Point }) {
   )
 }
 
-function ThoughtBubble({ at, color }: { at: Point; color: string }) {
+function ThoughtBubble({ at, color, animated }: { at: Point; color: string; animated: boolean }) {
   const [x, y] = at
+  const dot = animated ? 'mascot-dot' : undefined
   return (
-    <g fill="#fff" stroke={color} strokeWidth="3">
+    <g fill="#fff" stroke={color} strokeWidth="3" className={animated ? 'mascot-bubble' : undefined}>
       <circle cx={x + 8} cy={y - 4} r="5" />
       <circle cx={x + 22} cy={y - 18} r="8" />
       <ellipse cx={x + 50} cy={y - 34} rx="24" ry="17" />
       <g fill={color} stroke="none">
-        <circle cx={x + 39} cy={y - 34} r="3.5" />
-        <circle cx={x + 50} cy={y - 34} r="3.5" />
-        <circle cx={x + 61} cy={y - 34} r="3.5" />
+        <circle className={dot} cx={x + 39} cy={y - 34} r="3.5" />
+        <circle className={dot} cx={x + 50} cy={y - 34} r="3.5" />
+        <circle className={dot} cx={x + 61} cy={y - 34} r="3.5" />
       </g>
     </g>
   )

@@ -15,7 +15,7 @@ export function Home() {
         <NavItem to="/settings" icon={Settings} label={t('nav.settings')} />
       </nav>
 
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 px-4 pb-16 text-center">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-6 px-4 pb-16 text-center animate-page-in">
         <div className="grid w-full max-w-xl grid-cols-4 items-end simple:max-w-sm">
           {MASCOT_SHAPES.map((shape) => (
             <Mascot key={shape} shape={shape} ground className="h-auto w-full" />

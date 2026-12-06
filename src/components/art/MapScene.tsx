@@ -9,10 +9,14 @@ export function MapScene({ className }: { className?: string }) {
     <svg viewBox="0 0 1000 625" className={className} aria-hidden="true" focusable="false">
       {/* sky and sun */}
       <rect width="1000" height="625" fill="#dbe8ee" />
-      <circle cx="930" cy="60" r="44" fill="#f3e2b0" />
+      <circle className="scene-sun" cx="930" cy="60" r="44" fill="#f3e2b0" />
       <circle cx="930" cy="60" r="32" fill="#ebcf85" />
-      <Cloud x={120} y={70} />
-      <Cloud x={560} y={48} scale={0.8} />
+      <g className="scene-drift">
+        <Cloud x={120} y={70} />
+      </g>
+      <g className="scene-drift-slow">
+        <Cloud x={560} y={48} scale={0.8} />
+      </g>
 
       {/* hills: far, middle, near */}
       <path d="M0 210C120 150 260 170 360 200C470 140 610 150 720 190C820 150 920 150 1000 180V625H0Z" fill="#c6d9b4" />
@@ -21,7 +25,7 @@ export function MapScene({ className }: { className?: string }) {
 
       {/* river under the bridge */}
       <path d="M800 236C830 300 760 360 790 430C815 490 760 560 780 625H860C840 560 895 490 870 430C840 360 910 300 880 236Z" fill="#8fb5cc" />
-      <path d="M840 236C866 300 800 360 828 430" fill="none" stroke="#c3dbe6" strokeWidth="6" strokeLinecap="round" />
+      <path className="scene-water" d="M840 236C866 300 800 360 828 430" fill="none" stroke="#c3dbe6" strokeWidth="6" strokeDasharray="40 20" strokeLinecap="round" />
 
       {/* path joining the four places */}
       <path
@@ -79,7 +83,7 @@ function NumberHill() {
       <path d="M30 400C60 330 260 330 290 400Z" fill="#9cbf8a" />
       {/* flag */}
       <rect x="156" y="276" width="6" height="74" rx="3" fill="#6b4a2b" />
-      <path d="M162 280L204 294L162 308Z" fill="#cf5f50" />
+      <path className="scene-flag" d="M162 280L204 294L162 308Z" fill="#cf5f50" />
       {/* signpost with numbers */}
       <rect x="216" y="352" width="8" height="46" rx="3" fill="#6b4a2b" />
       <rect x="180" y="330" width="82" height="34" rx="8" fill="#f3d9a4" stroke="#a0673a" strokeWidth="4" />
@@ -93,17 +97,19 @@ function NumberHill() {
 function Tree({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <rect x="-8" y="10" width="16" height="44" rx="5" fill="#8a5a33" />
-      <circle cx="0" cy="-6" r="40" fill="#6a9e6f" />
-      <circle cx="-14" cy="-16" r="18" fill="#82ae84" />
-      {[
-        [-18, 4],
-        [14, -18],
-        [18, 10],
-        [-4, -28],
-      ].map(([ax, ay]) => (
-        <circle key={`${ax}${ay}`} cx={ax} cy={ay} r="7" fill="#cf5f50" />
-      ))}
+      <g className="scene-sway" style={{ animationDelay: `${-x / 100}s` }}>
+        <rect x="-8" y="10" width="16" height="44" rx="5" fill="#8a5a33" />
+        <circle cx="0" cy="-6" r="40" fill="#6a9e6f" />
+        <circle cx="-14" cy="-16" r="18" fill="#82ae84" />
+        {[
+          [-18, 4],
+          [14, -18],
+          [18, 10],
+          [-4, -28],
+        ].map(([ax, ay]) => (
+          <circle key={`${ax}${ay}`} cx={ax} cy={ay} r="7" fill="#cf5f50" />
+        ))}
+      </g>
     </g>
   )
 }

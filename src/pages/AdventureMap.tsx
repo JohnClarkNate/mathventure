@@ -52,7 +52,7 @@ export function AdventureMap() {
               >
                 <Link
                   to={`/subject/${subject.id}`}
-                  className="flex min-h-12 items-center gap-3 rounded-card border-4 border-primary bg-surface px-3 py-2 shadow-card transition-shadow hover:shadow-card-hover contrast:border-black contrast:shadow-none md:whitespace-nowrap"
+                  className="flex min-h-12 items-center gap-3 rounded-card border-4 border-primary bg-surface px-3 py-2 shadow-card transition-[box-shadow,transform] hover:-translate-y-1 hover:shadow-card-hover contrast:border-black contrast:shadow-none md:whitespace-nowrap"
                 >
                   <span
                     aria-hidden="true"
