@@ -351,11 +351,18 @@ html.ll-reduced-motion *::after {
   }
 }
 
-/* Hovering a character, or a card holding one, makes it hop and wiggle. */
-@media (hover: hover) {
-  .mascot-hover:hover .mascot-move {
-    animation: mascot-hover-hop 0.9s ease-in-out infinite;
-  }
+/*
+ * Hovering a character, or a card holding one, makes it hop and wiggle.
+ * useMascotHover adds .is-hopping for one hop at a time, so a hop always
+ * finishes when the pointer leaves. Afterwards the resting movement restarts
+ * from its first frame, which matches where the hop ends.
+ */
+.mascot-move.is-hopping {
+  animation: mascot-hover-hop 0.9s ease-in-out;
+}
+
+.mascot-move.has-hopped {
+  animation-delay: 0s;
 }
 
 @keyframes mascot-hover-hop {
