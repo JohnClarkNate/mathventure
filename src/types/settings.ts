@@ -5,6 +5,8 @@ export interface Settings {
   largeText: boolean
   highContrast: boolean
   sound: boolean
+  /** Lessons read their lines aloud (Web Speech API). */
+  readAloud: boolean
   reducedMotion: boolean
   simplified: boolean
 }
@@ -14,6 +16,7 @@ export const TOGGLE_SETTINGS = [
   'largeText',
   'highContrast',
   'sound',
+  'readAloud',
   'reducedMotion',
   'simplified',
 ] as const satisfies readonly (keyof Settings)[]

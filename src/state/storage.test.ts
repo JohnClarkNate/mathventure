@@ -71,6 +71,7 @@ describe('storage', () => {
       },
       rewardedCompletions: ['counting/beginner'],
       achievements: { 'first-steps': '2026-12-01T06:00:00.000Z' },
+      lessons: { 'counting/beginner': 'learned' },
     }
     expect(save(store, data)).toBe(true)
     expect(load(store)).toEqual(data)
@@ -96,6 +97,39 @@ describe('storage', () => {
     expect(settings.largeText).toBe(false)
     expect(settings.highContrast).toBe(true)
     expect(settings.sound).toBe(true)
+  })
+
+  it('loads lessons seen and learned, dropping unknown levels and statuses', () => {
+    const data = defaultData()
+    const id = Object.keys(data.progress)[0]
+    withSaved(store, {
+      ...data,
+      progress: {
+        ...data.progress,
+        [id]: {
+          ...data.progress[id],
+          lessons: { 'counting/beginner': 'learned', 'shapes/beginner': 'seen', 'shapes/expert': 'seen', 'numbers/beginner': 'maybe' },
+        },
+      },
+    })
+    expect(load(store).progress[id].lessons).toEqual({ 'counting/beginner': 'learned', 'shapes/beginner': 'seen' })
+  })
+
+  it('treats data saved before lessons existed as no lessons seen', () => {
+    const data = defaultData()
+    const id = Object.keys(data.progress)[0]
+    const { lessons: _, ...oldProgress } = data.progress[id]
+    withSaved(store, { ...data, progress: { ...data.progress, [id]: oldProgress } })
+    expect(load(store).progress[id].lessons).toEqual({})
+  })
+
+  it('turns read-aloud on for data saved before the setting existed, and keeps it off when chosen', () => {
+    const { readAloud: _, ...oldSettings } = defaultData().settings
+    withSaved(store, { ...defaultData(), settings: oldSettings })
+    expect(load(store).settings.readAloud).toBe(true)
+
+    withSaved(store, { ...defaultData(), settings: { ...defaultData().settings, readAloud: false } })
+    expect(load(store).settings.readAloud).toBe(false)
   })
 
   it('drops unknown profiles and an unknown active profile', () => {

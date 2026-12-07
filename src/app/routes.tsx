@@ -4,6 +4,7 @@ import { Achievements } from '../pages/Achievements'
 import { Activity } from '../pages/Activity'
 import { AdventureMap } from '../pages/AdventureMap'
 import { Home } from '../pages/Home'
+import { Learn } from '../pages/Learn'
 import { NotFound } from '../pages/NotFound'
 import { Profiles } from '../pages/Profiles'
 import { Progress } from '../pages/Progress'
@@ -25,6 +26,7 @@ export function AppRoutes() {
         <Route element={<RequireProfile />}>
           <Route path="/map" element={<AdventureMap />} />
           <Route path="/subject/:subjectId" element={<SubjectLevels />} />
+          <Route path="/learn/:subjectId/:levelId" element={<Learn />} />
           <Route path="/play/:subjectId/:levelId" element={<Activity />} />
           <Route path="/achievements" element={<Achievements />} />
           <Route path="/progress" element={<Progress />} />

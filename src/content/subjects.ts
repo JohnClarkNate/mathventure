@@ -1,5 +1,5 @@
 import type { TextKey } from '../i18n/en'
-import type { LevelId, SubjectId } from '../types/content'
+import { LEVEL_ORDER, type LevelId, type SubjectId } from '../types/content'
 
 /** Display info for each subject's place on the adventure map. */
 export interface SubjectInfo {
@@ -61,6 +61,11 @@ export const SUBJECT_INFO: readonly SubjectInfo[] = [
 
 export function findSubject(id: string | undefined): SubjectInfo | null {
   return SUBJECT_INFO.find((s) => s.id === id) ?? null
+}
+
+/** The level id in a URL, or null if it isn't one. */
+export function findLevelId(value: string | undefined): LevelId | null {
+  return LEVEL_ORDER.find((l) => l === value) ?? null
 }
 
 export const LEVEL_NAME_KEYS: Record<LevelId, TextKey> = {

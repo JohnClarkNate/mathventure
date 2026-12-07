@@ -34,13 +34,14 @@ export function defaultSettings(prefersReducedMotion = false): Settings {
     largeText: false,
     highContrast: false,
     sound: true,
+    readAloud: true,
     reducedMotion: prefersReducedMotion,
     simplified: false,
   }
 }
 
 export function emptyProgress(): ProfileProgress {
-  return { xp: 0, levels: {}, rewardedCompletions: [], achievements: {} }
+  return { xp: 0, levels: {}, rewardedCompletions: [], achievements: {}, lessons: {} }
 }
 
 export function defaultData(prefersReducedMotion = false): SavedData {
@@ -142,6 +143,7 @@ function parseSettings(raw: unknown, fallback: Settings): Settings {
     largeText: bool('largeText'),
     highContrast: bool('highContrast'),
     sound: bool('sound'),
+    readAloud: bool('readAloud'),
     reducedMotion: bool('reducedMotion'),
     simplified: bool('simplified'),
   }
@@ -184,6 +186,15 @@ function parseProgress(raw: unknown): ProfileProgress {
     for (const [id, date] of Object.entries(raw.achievements)) {
       if (ACHIEVEMENT_SET.has(id) && typeof date === 'string' && !Number.isNaN(Date.parse(date))) {
         progress.achievements[id as AchievementId] = date
+      }
+    }
+  }
+
+  // Missing in data saved before lessons existed: then no lesson has been seen.
+  if (isRecord(raw.lessons)) {
+    for (const [key, status] of Object.entries(raw.lessons)) {
+      if (LEVEL_KEY_SET.has(key) && (status === 'seen' || status === 'learned')) {
+        progress.lessons[key as LevelKey] = status
       }
     }
   }

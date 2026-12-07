@@ -18,6 +18,7 @@ const TOGGLE_TEXT: Record<ToggleSetting, { label: TextKey; desc: TextKey }> = {
   largeText: { label: 'settings.largeText', desc: 'settings.largeText.desc' },
   highContrast: { label: 'settings.highContrast', desc: 'settings.highContrast.desc' },
   sound: { label: 'settings.sound', desc: 'settings.sound.desc' },
+  readAloud: { label: 'settings.readAloud', desc: 'settings.readAloud.desc' },
   reducedMotion: { label: 'settings.reducedMotion', desc: 'settings.reducedMotion.desc' },
   simplified: { label: 'settings.simplified', desc: 'settings.simplified.desc' },
 }

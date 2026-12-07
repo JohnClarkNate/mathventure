@@ -15,6 +15,7 @@ const progress = (levels: ProfileProgress['levels']): ProfileProgress => ({
   levels,
   rewardedCompletions: [],
   achievements: {},
+  lessons: {},
 })
 
 describe('level order', () => {

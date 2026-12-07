@@ -3,7 +3,7 @@ import type { MascotShape } from '../content/mascots'
 import type { Profile } from '../content/profiles'
 import type { Attempt, AttemptOutcome } from '../logic/rewards'
 import type { LevelId, SubjectId } from '../types/content'
-import type { ProfileProgress } from '../types/progress'
+import type { LessonStatus, ProfileProgress } from '../types/progress'
 import type { Settings } from '../types/settings'
 
 export interface SettingsContextValue {
@@ -21,6 +21,8 @@ export interface ProfileContextValue {
   resetProgress: () => void
   /** Records a finished level for the active profile, saves, and returns what changed. */
   completeLevel: (subject: SubjectId, level: LevelId, attempt: Attempt) => AttemptOutcome | null
+  /** Records that the active profile skipped ("seen") or finished ("learned") a level's lesson, and saves. */
+  recordLesson: (subject: SubjectId, level: LevelId, status: LessonStatus) => void
   /** True once any save has failed or storage is unavailable. */
   saveFailed: boolean
 }

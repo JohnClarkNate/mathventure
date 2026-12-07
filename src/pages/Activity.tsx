@@ -4,16 +4,11 @@ import { ActivityRunner } from '../components/activity/ActivityRunner'
 import { LevelComplete } from '../components/activity/LevelComplete'
 import { PageHeading } from '../components/ui/PageHeading'
 import { getLevel } from '../content'
-import { LEVEL_NAME_KEYS, findSubject } from '../content/subjects'
+import { LEVEL_NAME_KEYS, findLevelId, findSubject } from '../content/subjects'
 import { useT } from '../i18n/useT'
 import { isLevelUnlocked } from '../logic/progression'
 import type { Attempt, AttemptOutcome } from '../logic/rewards'
 import { useProfile } from '../state/contexts'
-import { LEVEL_ORDER, type LevelId } from '../types/content'
-
-function asLevelId(value: string | undefined): LevelId | null {
-  return LEVEL_ORDER.find((l) => l === value) ?? null
-}
 
 /** Plays one level, then shows the Level Complete screen. */
 export function Activity() {
@@ -21,7 +16,7 @@ export function Activity() {
   const params = useParams()
   const { progress, completeLevel } = useProfile()
   const subject = findSubject(params.subjectId)
-  const levelId = asLevelId(params.levelId)
+  const levelId = findLevelId(params.levelId)
 
   const [run, setRun] = useState(0)
   const [finished, setFinished] = useState<{ attempt: Attempt; outcome: AttemptOutcome } | null>(null)
